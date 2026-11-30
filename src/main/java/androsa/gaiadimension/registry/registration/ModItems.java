@@ -52,7 +52,10 @@ public class ModItems {
     public static final DeferredItem<Item> fine_dust = register("fine_dust");
     public static final DeferredItem<Item> cloudy_shard = register("cloudy_shard");
     public static final DeferredItem<Item> agate_cup = register("agate_cup");
+    public static final DeferredItem<Item> scaynyx_nugget = register("scaynyx_nugget");
     public static final DeferredItem<Item> scaynyx_ingot = register("scaynyx_ingot");
+    public static final DeferredItem<Item> vustryx_alloy = register("vustryx_alloy");
+    public static final DeferredItem<Item> vustryx_ingot = register("vustryx_ingot");
     public static final DeferredItem<Item> sweet_muckball = register("sweet_muckball");
     public static final DeferredItem<Item> sugar_crystals = register("sugar_crystals");
     public static final DeferredItem<Item> sugar_cluster = register("sugar_cluster");

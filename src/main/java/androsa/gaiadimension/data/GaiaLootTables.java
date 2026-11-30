@@ -385,6 +385,7 @@ public class GaiaLootTables extends LootTableProvider {
 
             //Storage Blocks
             dropSelf(ModBlocks.scaynyx_block);
+            dropSelf(ModBlocks.vustryx_block);
             dropSelf(ModBlocks.sugilite_block);
             dropSelf(ModBlocks.hematite_block);
             dropSelf(ModBlocks.cinnabar_block);

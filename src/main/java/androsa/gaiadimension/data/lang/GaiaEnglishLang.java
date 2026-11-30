@@ -231,6 +231,7 @@ public abstract class GaiaEnglishLang extends GaiaLangProvider {
         addBlock(ModBlocks.malachite_pillar_stairs, "Malachite Pillar Stairs");
 
         addStorage(ModBlocks.scaynyx_block, "Scaynyx");
+        addStorage(ModBlocks.vustryx_block, "Vustryx");
         addOreSet(ModBlocks.sugilite_ore, ModBlocks.sugilite_block, "Sugilite");
         addOreSet(ModBlocks.hematite_ore, ModBlocks.hematite_block, "Hematite");
         addOreSet(ModBlocks.cinnabar_ore, ModBlocks.cinnabar_block, "Cinnabar");
@@ -276,7 +277,10 @@ public abstract class GaiaEnglishLang extends GaiaLangProvider {
         addItem(ModItems.fine_dust, "Fine Dust");
         addItem(ModItems.cloudy_shard, "Cloudy Shard");
         addItem(ModItems.agate_cup, "Agate Cup");
+        addItem(ModItems.scaynyx_nugget, "Scaynyx Nugget");
         addItem(ModItems.scaynyx_ingot, "Scaynyx Ingot");
+        addItem(ModItems.vustryx_alloy, "Vustryx Alloy");
+        addItem(ModItems.vustryx_ingot, "Vustryx Ingot");
         addItem(ModItems.sweet_muckball, "Sweet Muckball");
         addItem(ModItems.sugar_crystals, "Sugar Crystals");
         addItem(ModItems.sugar_cluster, "Sugar Cluster");

@@ -20,7 +20,10 @@ public class GaiaItemModels extends GaiaItemModelProvider {
         flatItem(ModItems.fine_dust);
         flatItem(ModItems.cloudy_shard);
         flatItem(ModItems.agate_cup);
+        flatItem(ModItems.scaynyx_nugget);
         flatItem(ModItems.scaynyx_ingot);
+        flatItem(ModItems.vustryx_alloy);
+        flatItem(ModItems.vustryx_ingot);
         flatItem(ModItems.sweet_muckball);
         flatItem(ModItems.sugar_crystals);
         flatItem(ModItems.sugar_cluster);

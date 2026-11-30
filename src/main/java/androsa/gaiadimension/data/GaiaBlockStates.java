@@ -1,12 +1,8 @@
 package androsa.gaiadimension.data;
 
 import androsa.gaiadimension.data.provider.GaiaBlockStateProvider;
-import androsa.gaiadimension.registry.helpers.PropertiesHandler;
 import androsa.gaiadimension.registry.registration.ModBlocks;
 import net.minecraft.client.data.models.BlockModelGenerators;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.material.MapColor;
-import net.neoforged.neoforge.registries.DeferredBlock;
 
 public class GaiaBlockStates extends GaiaBlockStateProvider {
 
@@ -319,6 +315,7 @@ public class GaiaBlockStates extends GaiaBlockStateProvider {
         stairsBlockLayered(ModBlocks.malachite_pulsing_chisel_stairs, "malachite_chisel_bricks", "malachite_lime_pulse_corner");
         pillarStairsBlock(ModBlocks.malachite_pillar_stairs, ModBlocks.malachite_pillar);
         basicBlock(ModBlocks.scaynyx_block);
+        basicBlock(ModBlocks.vustryx_block);
         basicBlock(ModBlocks.sugilite_block);
         basicBlock(ModBlocks.hematite_block);
         basicBlock(ModBlocks.cinnabar_block);

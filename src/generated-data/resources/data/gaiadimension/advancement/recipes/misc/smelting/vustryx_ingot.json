@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "gaiadimension:smelting/vustryx_ingot"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_vustryx_alloy": {
+      "conditions": {
+        "items": [
+          {
+            "items": "gaiadimension:vustryx_alloy"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_vustryx_alloy"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "gaiadimension:smelting/vustryx_ingot"
+    ]
+  }
+}

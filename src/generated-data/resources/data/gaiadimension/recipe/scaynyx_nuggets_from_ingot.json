@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "gaiadimension:scaynyx_ingot"
+  ],
+  "result": {
+    "count": 9,
+    "id": "gaiadimension:scaynyx_nugget"
+  }
+}

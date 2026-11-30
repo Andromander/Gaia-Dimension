@@ -1,4 +1,4 @@
-// 26.1.2	2026-09-18T22:29:54.7018456	Tags for minecraft:item mod id gaiadimension
+// 26.1.2	2026-11-27T16:43:30.6797331	Tags for minecraft:item mod id gaiadimension
 b8824061659e34d2bcb2a29f7526c559c25d1834 data/c/tags/item/bones.json
 d67324c41876289e35996384266b7cb310ef4d04 data/c/tags/item/dusts.json
 307d706a2aab12da68949f0ac0ae908638e5b471 data/c/tags/item/dusts/fine.json
@@ -74,6 +74,7 @@ f94fa3cf67fd37c3e11e2451b692fb1bf87b087f data/c/tags/item/storage_blocks/opalite
 e326594bd9e85548d76dd046e3f21a2c1a1c7a05 data/c/tags/item/storage_blocks/stibnite.json
 b4be287b2db0739db846165accc676d6c19c1db8 data/c/tags/item/storage_blocks/sugilite.json
 c17d48cad4a7c7c19a92d57a2475718999347e7e data/c/tags/item/storage_blocks/tektite.json
+975ca3c337b4b75ec83c4cbab780aebf2f385487 data/c/tags/item/storage_blocks/vustryx.json
 4c34cd8a4287206faa4b4e0788ce72facbbd41ff data/c/tags/item/storage_blocks/white_opal.json
 3993464c95bdb669010b00f56d61c3eaba1cffe8 data/gaiadimension/tags/item/agate_tiles.json
 aa1089b77c14a33a3500d8f6ea51d606896eccc4 data/gaiadimension/tags/item/agate_tool_materials.json

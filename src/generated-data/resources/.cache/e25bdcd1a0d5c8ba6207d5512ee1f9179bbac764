@@ -1,4 +1,4 @@
-// 26.1.2	2026-09-18T22:29:54.7158457	Tags for minecraft:block mod id gaiadimension
+// 26.1.2	2026-11-29T18:37:53.5686898	Tags for minecraft:block mod id gaiadimension
 a0f6d052fb3fbfa78856319e5a0690260f5f1324 data/c/tags/block/glass_blocks.json
 a7ed70e3ad0e271c909551aa96f7973f1e0bd6b0 data/c/tags/block/ores.json
 4b8f45b473a841817cf09db0adaba060881f30e6 data/c/tags/block/ore/blue_opal.json
@@ -39,6 +39,7 @@ f94fa3cf67fd37c3e11e2451b692fb1bf87b087f data/c/tags/block/storage_blocks/opalit
 e326594bd9e85548d76dd046e3f21a2c1a1c7a05 data/c/tags/block/storage_blocks/stibnite.json
 b4be287b2db0739db846165accc676d6c19c1db8 data/c/tags/block/storage_blocks/sugilite.json
 c17d48cad4a7c7c19a92d57a2475718999347e7e data/c/tags/block/storage_blocks/tektite.json
+975ca3c337b4b75ec83c4cbab780aebf2f385487 data/c/tags/block/storage_blocks/vustryx.json
 4c34cd8a4287206faa4b4e0788ce72facbbd41ff data/c/tags/block/storage_blocks/white_opal.json
 3993464c95bdb669010b00f56d61c3eaba1cffe8 data/gaiadimension/tags/block/agate_tiles.json
 fd2559bda96191cd7b5e0fc7352a550af755c12c data/gaiadimension/tags/block/amethyst_bricks.json
@@ -93,11 +94,11 @@ e0a5ebfc298d52b6f4a5832eaea6015572e4ca25 data/minecraft/tags/block/guarded_by_pi
 b9a0b933dee19d656843afcdfe9e88bc0ecb35fe data/minecraft/tags/block/leaves.json
 1e390eb30d5274548cb84e76e7daa8daf1faea53 data/minecraft/tags/block/logs.json
 b1c2e352c0507c61f1712855b4086ac1ec1a9e8c data/minecraft/tags/block/mineable/axe.json
-365bf3b496b70f7971adf72f335b1664360db9c5 data/minecraft/tags/block/mineable/pickaxe.json
+2ec1c53891db0140cee645375baa25196579df88 data/minecraft/tags/block/mineable/pickaxe.json
 6746cb8fa96e4ae2f4a32c5da90209292dcadc90 data/minecraft/tags/block/mineable/shovel.json
 d3905aa9076d8a3c56d0379c00d3af075f1a687e data/minecraft/tags/block/needs_diamond_tool.json
 bc97da354178816832fc8af4eef31e4a7189d09f data/minecraft/tags/block/needs_iron_tool.json
-4bb8f3afdbb7bb7e5cc1aab8143738596fd6e60a data/minecraft/tags/block/needs_stone_tool.json
+003170fe74ef0d74b81493671a58f2d3914520a8 data/minecraft/tags/block/needs_stone_tool.json
 306bdf0661fb7c2f8d93af69a1fad3d4ab8a7a0a data/minecraft/tags/block/portals.json
 4893ede937c1d21c7795c0d2d4ee8dad3e5f1630 data/minecraft/tags/block/saplings.json
 61e6606b20391fce9702d6a75c25b8f684f3bc4f data/minecraft/tags/block/slabs.json

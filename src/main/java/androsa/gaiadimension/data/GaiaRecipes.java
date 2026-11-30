@@ -125,6 +125,7 @@ public class GaiaRecipes extends GaiaRecipeProvider {
         smallCompressRecipe(ModBlocks.smooth_clear_aragonite.get(), ModBlocks.clear_aragonite).save(this.output);
 
         largeCompressRecipe(ModBlocks.scaynyx_block.get(), ModItems.scaynyx_ingot.get()).save(this.output);
+        largeCompressRecipe(ModBlocks.vustryx_block.get(), ModItems.vustryx_ingot.get()).save(this.output);
         largeCompressRecipe(ModBlocks.sugilite_block.get(), ModItems.sugilite.get()).save(this.output);
         largeCompressRecipe(ModBlocks.hematite_block.get(), ModItems.hematite.get()).save(this.output);
         largeCompressRecipe(ModBlocks.cinnabar_block.get(), ModItems.cinnabar.get()).save(this.output);
@@ -152,6 +153,7 @@ public class GaiaRecipes extends GaiaRecipeProvider {
         largeCompressRecipe(ModBlocks.magnetite_block.get(), ModItems.magnetite.get()).save(this.output);
 
         blockToItemRecipe(ModItems.scaynyx_ingot, ModBlocks.scaynyx_block, this.output, "scaynyx_block_item");
+        blockToItemRecipe(ModItems.vustryx_ingot, ModBlocks.vustryx_block, this.output, "vustryx_block_item");
         blockToItemRecipe(ModItems.sugilite, ModBlocks.sugilite_block, this.output, "sugilite_block_item");
         blockToItemRecipe(ModItems.hematite, ModBlocks.hematite_block, this.output, "hematite_block_item");
         blockToItemRecipe(ModItems.cinnabar, ModBlocks.cinnabar_block, this.output, "cinnabar_block_item");
@@ -266,6 +268,8 @@ public class GaiaRecipes extends GaiaRecipeProvider {
         smallCompressRecipe(ModBlocks.gummy_glitter_block.get(), ModItems.sweet_muckball.get()).save(this.output);
         largeCompressRecipe(ModItems.pink_goo.get(), ModItems.pink_essence.get()).save(this.output);
         largeCompressRecipe(ModBlocks.pink_sludge_block.get(), ModItems.pink_goo.get()).save(this.output);
+
+        largeCompressRecipe(ModItems.scaynyx_ingot.get(), ModItems.scaynyx_nugget.get()).save(this.output);
         tiliRecipe(ModItems.tilipi, ModBlocks.spotted_kersei).save(this.output);
         tiliRecipe(ModItems.tilibl, ModBlocks.thorny_wiltha).save(this.output);
         tiliRecipe(ModItems.tiligr, ModBlocks.roofed_agaric).save(this.output);
@@ -596,6 +600,7 @@ public class GaiaRecipes extends GaiaRecipeProvider {
         smeltingRecipe(ModItems.magnetite.get(), CookingBookCategory.MISC, ModBlocks.charged_mineral, 0.0F, 2).save(this.output, locSmelt("magnetite_from_charged_mineral"));
         smeltingRecipe(ModBlocks.clear_calcite.get(), CookingBookCategory.BLOCKS, ModBlocks.white_calcite, 0.0F).save(this.output, locSmelt("clear_calcite"));
         smeltingRecipe(ModBlocks.clear_aragonite.get(), CookingBookCategory.BLOCKS, ModBlocks.clear_aragonite, 0.0F).save(this.output, locSmelt("clear_aragonite"));
+        smeltingRecipe(ModItems.vustryx_ingot.get(), CookingBookCategory.MISC, ModItems.vustryx_alloy, 0.0F).save(this.output, locSmelt("vustryx_ingot"));
 
         restructureBlackResidue(ModItems.benitoite, ModItems.blue_opal, 0.3F, 1).save(this.output, locRestructure("benitoite"));
         restructuringTektite(ModBlocks.benitoite_block, ModBlocks.blue_opal_block, 2.7F, 1).save(this.output, locRestructure("benitoite_block"));

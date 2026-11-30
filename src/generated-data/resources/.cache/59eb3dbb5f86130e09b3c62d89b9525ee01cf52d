@@ -1,4 +1,4 @@
-// 26.1.2	2026-09-18T22:29:54.7038457	Loot Tables
+// 26.1.2	2026-11-27T16:43:30.6827331	Loot Tables
 70fac5f3da5e56a3221f03ad3388e9157b04753a data/gaiadimension/loot_table/blocks/active_rock.json
 488882d8b9f64b34ecf3a22af357f2aedd29512a data/gaiadimension/loot_table/blocks/agate_crafting_table.json
 7d233d88ea3fc2923fa77a2fb7e6b9dafd09ff5f data/gaiadimension/loot_table/blocks/agathum.json
@@ -367,6 +367,7 @@ d2d4eac439a6205a2ced780fe0b86c0ade093853 data/gaiadimension/loot_table/blocks/th
 3844424b98b45a9fc8bec46f579ef78b54960b3f data/gaiadimension/loot_table/blocks/twinkling_gilsri.json
 ab6a0064f1aeb01ea218c656f09b533ca0b5fc04 data/gaiadimension/loot_table/blocks/varloom.json
 7a14326b2256e83a6c1c61fc09f8db099a420f79 data/gaiadimension/loot_table/blocks/volcanic_rock.json
+649e9b71172f70c08a36b72d9cd5b33ae5755aaa data/gaiadimension/loot_table/blocks/vustryx_block.json
 00b65363cd4a049caeffee738205644868e6fb20 data/gaiadimension/loot_table/blocks/wasteland_stone.json
 7c28a0063ad81b11466c1a44482a8f465b2b922b data/gaiadimension/loot_table/blocks/white_aragonite.json
 a74bd2d00596fb4914f6057f4151f6cbd7ea31da data/gaiadimension/loot_table/blocks/white_calcite.json
