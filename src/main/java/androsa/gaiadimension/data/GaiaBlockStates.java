@@ -361,5 +361,9 @@ public class GaiaBlockStates extends GaiaBlockStateProvider {
         basicBlock(ModBlocks.beige_opalite_ore);
         basicBlock(ModBlocks.ivory_opalite_ore);
         layeredEmissive(ModBlocks.celestine_ore, "_overlay");
+
+        poweredBlock(ModBlocks.hematite_lamp);
+        poweredBlock(ModBlocks.magnetite_lamp);
+
     }
 }

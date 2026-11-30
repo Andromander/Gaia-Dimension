@@ -113,6 +113,7 @@ public class ClientEvents {
         e.registerSpriteSet(ModParticles.SPAWNER_CORE.get(), SpawnerCoreParticle.Factory::new);
         e.registerSpriteSet(ModParticles.MALACHITE_MAGIC.get(), MalachiteMagicParticle.Factory::new);
         e.registerSpriteSet(ModParticles.MAGIC_STAFF_TRAIL.get(), StaffMagicParticle.Provider::new);
+        e.registerSpriteSet(ModParticles.MAGNETISM.get(), MagnetParticle.Factory::new);
     }
 
     public static void registerDimensionEffects(RegisterCustomEnvironmentEffectRendererEvent event) {

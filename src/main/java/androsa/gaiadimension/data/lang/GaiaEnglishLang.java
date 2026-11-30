@@ -268,6 +268,12 @@ public abstract class GaiaEnglishLang extends GaiaLangProvider {
         addOre(ModBlocks.beige_opalite_ore, "Beige Opalite");
         addOre(ModBlocks.ivory_opalite_ore, "Ivory Opalite");
 
+        addMagnetic(ModBlocks.magnetic_generator, "Magnetic Generator", "Generates magnetic power. Allows up to 4 connections 6 blocks away.");
+        addMagnetic(ModBlocks.magnetic_transmitter, "Magnetic Transmitter", "Carries magnetic power up to 8 blocks away.");
+        addMagnetic(ModBlocks.magnetic_splitter, "Magnetic Splitter", "Takes an input and splits it across 2 outputs. Connects up to 4 blocks away.");
+        addMagnetic(ModBlocks.hematite_lamp, "Hematite Lamp", "Powered by magnetism. Emits moderate light.");
+        addMagnetic(ModBlocks.magnetite_lamp, "Magnetite Lamp", "Powered by magnetism. Emits bright light.");
+
         addItem(ModItems.crystallized_redstone, "Crystallized Redstone");
         addItem(ModItems.crystallized_lapis_lazuli, "Crystallized Lapis Lazuli");
         addItem(ModItems.glint_and_gold, "Glint and Gold");
@@ -385,6 +391,20 @@ public abstract class GaiaEnglishLang extends GaiaLangProvider {
         addItem(ModItems.old_bow, "Old Bow");
         addItem(ModItems.agate_arrow, "Agate Arrow");
         addMagicStaff();
+        addItem(ModItems.tuning_fork, "Tuning Fork");
+        add(ModItems.tuning_fork.get().getDescriptionId() + ".input_tip", "Right-click a Magnetic block to select a start point");
+        add(ModItems.tuning_fork.get().getDescriptionId() + ".output_tip", "Right-click a Magnetic block to select an end point");
+        add(ModItems.tuning_fork.get().getDescriptionId() + ".disconnect_tip", "Hold Shift and right-click to wipe all connections on a block");
+        add(ModItems.tuning_fork.get().getDescriptionId() + ".clearing_tip", "Hold Shift and right-click to clear stored input");
+        add(ModItems.tuning_fork.get().getDescriptionId() + ".input_position", "Input position: ");
+        add(ModItems.tuning_fork.get().getDescriptionId() + ".message.input_cleared", "Cleared input from Tuning Fork");
+        add(ModItems.tuning_fork.get().getDescriptionId() + ".message.connections_cleared", "Severing all connections from %s");
+        add(ModItems.tuning_fork.get().getDescriptionId() + ".message.self_connection", "Unable to connect to itself!");
+        add(ModItems.tuning_fork.get().getDescriptionId() + ".message.invalid_input", "Input block has become an invalid Magnetic block!");
+        add(ModItems.tuning_fork.get().getDescriptionId() + ".message.not_an_output", "Magnetic block must be able to output a signal!");
+        add(ModItems.tuning_fork.get().getDescriptionId() + ".message.not_an_input", "Magnetic block must be able to accept a signal!");
+        add(ModItems.tuning_fork.get().getDescriptionId() + ".message.success", "Magnetic connection established");
+        add(ModItems.tuning_fork.get().getDescriptionId() + ".message.fail", "Failed to establish magnetic connection");
 
         addArmor(ModItems.sugilite_helmet, ModItems.sugilite_chestplate, ModItems.sugilite_legs, ModItems.sugilite_boots, "Sugilite");
         addArmor(ModItems.proustite_helmet, ModItems.proustite_chestplate, ModItems.proustite_legs, ModItems.proustite_boots, "Proustite");
@@ -539,6 +559,7 @@ public abstract class GaiaEnglishLang extends GaiaLangProvider {
         addMalachiteGuard("malachite_guard", "Malachite Guard");
         addEntitySubtitles("moss_agate_monitor", "Moss Agate Monitor");
         addMagic("magic_projectile", "Magic");
+        addMagneticSubtitles();
 
         genSpecific();
     }
@@ -623,6 +644,11 @@ public abstract class GaiaEnglishLang extends GaiaLangProvider {
     public void addPotted(Supplier<? extends Block> plant, Supplier<? extends Block> pot, String name) {
         addBlock(plant, name);
         addBlock(pot, "Potted " + name);
+    }
+
+    public void addMagnetic(Supplier<? extends Block> block, String name, String tooltip) {
+        addBlock(block, name);
+        add(block.get().getDescriptionId() + ".tooltip", tooltip);
     }
 
     public void addKits(Supplier<? extends Item> augment, Supplier<? extends Item> repair, String name) {
@@ -864,6 +890,13 @@ public abstract class GaiaEnglishLang extends GaiaLangProvider {
 
     public void addPebble() {
         addEntitySubtitle("sturdy_pebble", "throw", "Sturdy Pebble", "flies");
+    }
+
+    public void addMagneticSubtitles() {
+        addBlockSubtitle("magnetic_generator", "on", "Magnetic Generator hums");
+        addBlockSubtitle("magnetic_generator", "off", "Magnetic Generator clicks");
+        addItemSubtitle("tuning_fork", "use", "Tuning Fork sings");
+        addItemSubtitle("tuning_fork", "fail", "Tuning Fork clinks");
     }
 
     public void addMagic(String key, String name) {

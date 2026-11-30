@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "gaiadimension:magnetite",
+    "*": "gaiadimension:vustryx_ingot"
+  },
+  "pattern": [
+    "# #",
+    " * "
+  ],
+  "result": {
+    "count": 2,
+    "id": "gaiadimension:magnetic_transmitter"
+  }
+}

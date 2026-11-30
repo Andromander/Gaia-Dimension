@@ -559,6 +559,65 @@ public class GaiaRecipes extends GaiaRecipeProvider {
                 .define('/', ModItems.scaynyx_ingot)
                 .unlockedBy("has_scaynyx_ingot", has(ModItems.scaynyx_ingot))
                 .save(this.output);
+        this.shapeless(RecipeCategory.MISC, ModItems.scaynyx_nugget, 9)
+                .requires(ModItems.scaynyx_ingot)
+                .unlockedBy("has_scaynyx_ingot", has(ModItems.scaynyx_ingot))
+                .save(this.output, loc("scaynyx_nuggets_from_ingot"));
+        this.shaped(RecipeCategory.MISC, ModItems.vustryx_alloy, 2)
+                .pattern(" * ")
+                .pattern("*/*")
+                .pattern(" * ")
+                .define('*', ModItems.scaynyx_nugget)
+                .define('/', ModItems.sugilite)
+                .unlockedBy("has_sugilite", has(ModItems.sugilite))
+                .save(this.output);
+        this.shaped(RecipeCategory.TOOLS, ModItems.tuning_fork)
+                .pattern("* *")
+                .pattern("***")
+                .pattern(" * ")
+                .define('*', ModItems.magnetite_rod)
+                .unlockedBy("has_magnetite_rod", has(ModItems.magnetite_rod))
+                .save(this.output);
+        this.shaped(RecipeCategory.MISC, ModBlocks.magnetic_generator)
+                .pattern("***")
+                .pattern("#*%")
+                .pattern("$$$")
+                .define('*', ModItems.vustryx_ingot)
+                .define('#', ModItems.hematite)
+                .define('%', ModItems.magnetite)
+                .define('$', ModItems.scaynyx_ingot)
+                .unlockedBy("has_vustryx", has(ModItems.vustryx_ingot))
+                .save(this.output);
+        this.shaped(RecipeCategory.MISC, ModBlocks.magnetic_transmitter, 2)
+                .pattern("# #")
+                .pattern(" * ")
+                .define('#', ModItems.magnetite)
+                .define('*', ModItems.vustryx_ingot)
+                .unlockedBy("has_vustryx", has(ModItems.vustryx_ingot))
+                .save(this.output);
+        this.shaped(RecipeCategory.MISC, ModBlocks.magnetic_splitter, 2)
+                .pattern("# #")
+                .pattern(" * ")
+                .define('#', ModItems.hematite)
+                .define('*', ModItems.vustryx_ingot)
+                .unlockedBy("has_vustryx", has(ModItems.vustryx_ingot))
+                .save(this.output);
+        this.shaped(RecipeCategory.MISC, ModBlocks.hematite_lamp)
+                .pattern("###")
+                .pattern("#*#")
+                .pattern("###")
+                .define('#', ModBlocks.cloudy_glass)
+                .define('*', ModItems.hematite)
+                .unlockedBy("has_hematite", has(ModItems.hematite))
+                .save(this.output);
+        this.shaped(RecipeCategory.MISC, ModBlocks.magnetite_lamp)
+                .pattern("###")
+                .pattern("#*#")
+                .pattern("###")
+                .define('#', ModBlocks.foggy_glass)
+                .define('*', ModItems.magnetite)
+                .unlockedBy("has_magnetite", has(ModItems.magnetite))
+                .save(this.output);
 
 
         smeltingRecipe(ModItems.blue_opal.get(), CookingBookCategory.MISC, ModBlocks.blue_opal_ore, 0.3F).save(this.output, locSmelt("blue_opal"));

@@ -152,6 +152,12 @@ public abstract class GaiaBlockStateProvider {
         blockModels.createTrivialBlock(block.get(), TexturedModel.CUBE_TOP_BOTTOM);
     }
 
+    public void poweredBlock(DeferredBlock<Block> block) {
+        MultiVariant off = BlockModelGenerators.plainVariant(TexturedModel.CUBE.create(block.get(), blockModels.modelOutput));
+        MultiVariant on = BlockModelGenerators.plainVariant(blockModels.createSuffixedVariant(block.get(), "_powered", ModelTemplates.CUBE_ALL, TextureMapping::cube));
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(block.get()).with(BlockModelGenerators.createBooleanModelDispatch(BlockStateProperties.POWERED, on, off)));
+    }
+
     protected static MultiVariant plain(Identifier location) {
         return BlockModelGenerators.plainVariant(location);
     }

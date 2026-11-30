@@ -30,6 +30,7 @@ public class ModParticles {
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> MALACHITE_MAGIC = PARTICLE_TYPES.register("malachite_magic", () -> new SimpleParticleType(false));
     public static final DeferredHolder<ParticleType<?>, ParticleType<ColorParticleOption>> MAGIC_STAFF_TRAIL = PARTICLE_TYPES.register("magic_staff_trail", () ->
             register(false, ColorParticleOption::codec, ColorParticleOption::streamCodec));
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> MAGNETISM = PARTICLE_TYPES.register("magnetism", () -> new SimpleParticleType(false));
 
     private static <T extends ParticleOptions> ParticleType<T> register(boolean alwaysShow, final Function<ParticleType<T>, MapCodec<T>> codec, final Function<ParticleType<T>, StreamCodec<? super RegistryFriendlyByteBuf, T>> stream) {
         return new ParticleType<>(alwaysShow) {

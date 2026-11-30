@@ -1,4 +1,28 @@
 {
+  "block.magnetic_generator.on": {
+    "subtitle": "subtitles.block.magnetic_generator.on",
+    "sounds": [
+      "gaiadimension:random/magnetic_generator_on"
+    ]
+  },
+  "block.magnetic_generator.off": {
+    "subtitle": "subtitles.block.magnetic_generator.off",
+    "sounds": [
+      "gaiadimension:random/magnetic_generator_off"
+    ]
+  },
+  "item.tuning_fork.fail": {
+    "subtitle": "subtitles.item.tuning_fork.fail",
+    "sounds": [
+      "gaiadimension:random/tuning_fork_fail"
+    ]
+  },
+  "item.tuning_fork.use": {
+    "subtitle": "subtitles.item.tuning_fork.use",
+    "sounds": [
+      "gaiadimension:random/tuning_fork_use"
+    ]
+  },
   "entity.sturdy_pebble.throw": {
     "subtitle": "subtitles.entity.sturdy_pebble.throw",
     "sounds": [

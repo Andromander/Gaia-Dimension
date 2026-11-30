@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "gaiadimension:item/tuning_fork_powered"
+  }
+}

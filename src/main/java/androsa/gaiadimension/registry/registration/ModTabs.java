@@ -76,6 +76,9 @@ public class ModTabs {
                 add(output, ModBlocks.scaynyx_block, ModBlocks.vustryx_block, ModBlocks.pyrite_block, ModBlocks.sugilite_block, ModBlocks.hematite_block, ModBlocks.cinnabar_block, ModBlocks.labradorite_block, ModBlocks.moonstone_block, ModBlocks.red_opal_block, ModBlocks.blue_opal_block, ModBlocks.green_opal_block, ModBlocks.white_opal_block);
                 add(output, ModBlocks.goldstone_block, ModBlocks.bismuth_block, ModBlocks.aura_block, ModBlocks.tektite_block, ModBlocks.opalite_block, ModBlocks.magnetite_block);
                 add(output, ModBlocks.stibnite_block, ModBlocks.proustite_block, ModBlocks.euclase_block, ModBlocks.albite_block, ModBlocks.carnelian_block, ModBlocks.benitoite_block, ModBlocks.diopside_block, ModBlocks.goshenite_block, ModBlocks.celestine_block);
+                add(output, ModBlocks.magnetic_generator);
+                add(output, ModBlocks.magnetic_transmitter, ModBlocks.magnetic_splitter);
+                add(output, ModBlocks.hematite_lamp, ModBlocks.magnetite_lamp);
             }).build());
 
     //Tab for generic Items
@@ -100,6 +103,7 @@ public class ModTabs {
                 add(output, ModItems.gemstone_pouch, ModItems.construct_charm, ModItems.blank_kit);
                 addKits(output, ModItems.repair_kit, ModItems.scarlet_augment_kit, ModItems.auburn_augment_kit, ModItems.gold_augment_kit, ModItems.mauve_augment_kit, ModItems.beige_augment_kit, ModItems.ivory_augment_kit, ModItems.scarlet_replace_kit, ModItems.auburn_replace_kit, ModItems.gold_replace_kit, ModItems.mauve_replace_kit, ModItems.beige_replace_kit, ModItems.ivory_replace_kit);
                 add(output, ModItems.scaynyx_bucket, ModItems.mineral_water_bucket, ModItems.superhot_magma_bucket, ModItems.sweet_muck_bucket, ModItems.liquid_bismuth_bucket , ModItems.liquid_aura_bucket);
+                add(output, ModItems.tuning_fork);
                 add(output, ModItems.mock_malachite);
                 add(output, ModItems.growth_sapper_spawn_egg, ModItems.nomadic_lagrahk_spawn_egg, ModItems.shallow_arenthis_spawn_egg, ModItems.mineral_arenthis_spawn_egg);
                 add(output, ModItems.agate_golem_spawn_egg, ModItems.crystal_golem_spawn_egg, ModItems.howlite_wolf_spawn_egg, ModItems.markuzar_plant_spawn_egg, ModItems.moss_agate_monitor_spawn_egg, ModItems.spellbound_elemental_spawn_egg, ModItems.rocky_luggeroth_spawn_egg, ModItems.rugged_lurmorus_spawn_egg, ModItems.ancient_lagrahk_spawn_egg, ModItems.mutant_growth_extractor_spawn_egg, ModItems.lesser_shockshooter_spawn_egg, ModItems.lesser_spitfire_spawn_egg, ModItems.saltion_spawn_egg, ModItems.corrupt_sapper_spawn_egg, ModItems.contorted_naga_spawn_egg, ModItems.bismuth_uletrus_spawn_egg, ModItems.mookaite_construct_spawn_egg, ModItems.opalite_construct_spawn_egg, ModItems.growth_grazer_spawn_egg, ModItems.aureate_evraun_spawn_egg);

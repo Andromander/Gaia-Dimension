@@ -434,6 +434,13 @@ public class GaiaLootTables extends LootTableProvider {
             dropWithMultiple(ModBlocks.ivory_opalite_ore, ModItems.opalite);
             dropWithFortune(ModBlocks.celestine_ore, ModItems.celestine);
 
+            //Magnetic
+            dropSelf(ModBlocks.magnetic_generator);
+            dropSelf(ModBlocks.magnetic_transmitter);
+            dropSelf(ModBlocks.magnetic_splitter);
+            dropSelf(ModBlocks.hematite_lamp);
+            dropSelf(ModBlocks.magnetite_lamp);
+
             //Flower Pots
             dropPot(ModBlocks.potted_thiscus);
             dropPot(ModBlocks.potted_ouzium);

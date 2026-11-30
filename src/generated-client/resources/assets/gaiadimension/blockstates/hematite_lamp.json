@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "gaiadimension:block/hematite_lamp"
+    },
+    "powered=true": {
+      "model": "gaiadimension:block/hematite_lamp_powered"
+    }
+  }
+}

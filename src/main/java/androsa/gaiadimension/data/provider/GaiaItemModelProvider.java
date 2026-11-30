@@ -80,6 +80,14 @@ public abstract class GaiaItemModelProvider {
         generator.itemModelOutput.accept(item.get(), elementArray(generator, base));
     }
 
+    public void tuningFork(DeferredItem<Item> item, ItemModelGenerators generator) {
+        generator.itemModelOutput.accept(item.get(),
+                ItemModelUtils.conditional(
+                        ItemModelUtils.hasComponent(ModDataComponents.MAGNET_INPUT.get()),
+                        ItemModelUtils.plainModel(generator.createFlatItemModel(item.get(), "_powered", ModelTemplates.FLAT_HANDHELD_ITEM)),
+                        ItemModelUtils.plainModel(generator.createFlatItemModel(item.get(), ModelTemplates.FLAT_HANDHELD_ITEM))));
+    }
+
     private ItemModel.Unbaked elementArray(ItemModelGenerators generator, Identifier base) {
         List<SelectItemModel.SwitchCase<GaiaStaffItem.Element>> cases = Lists.newArrayList();
 

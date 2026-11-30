@@ -1,0 +1,62 @@
+{
+  "variants": {
+    "facing=up,axis=z": {
+      "model": "gaiadimension:block/magnetic_splitter",
+      "x": 0,
+      "y": 90
+    },
+    "facing=down,axis=z": {
+      "model": "gaiadimension:block/magnetic_splitter",
+      "x": 180,
+      "y": 90
+    },
+    "facing=north,axis=z": {
+      "model": "gaiadimension:block/magnetic_splitter",
+      "x": 90,
+      "y": 0
+    },
+    "facing=east,axis=z": {
+      "model": "gaiadimension:block/magnetic_splitter",
+      "x": 90,
+      "y": 90
+    },
+    "facing=south,axis=z": {
+      "model": "gaiadimension:block/magnetic_splitter",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west,axis=z": {
+      "model": "gaiadimension:block/magnetic_splitter",
+      "x": 90,
+      "y": 270
+    },
+    "facing=up,axis=x": {
+      "model": "gaiadimension:block/magnetic_splitter",
+      "x": 0
+    },
+    "facing=down,axis=x": {
+      "model": "gaiadimension:block/magnetic_splitter",
+      "x": 180
+    },
+    "facing=north,axis=x": {
+      "model": "gaiadimension:block/magnetic_splitter",
+      "x": 90,
+      "z": 270
+    },
+    "facing=east,axis=x": {
+      "model": "gaiadimension:block/magnetic_splitter",
+      "x": 180,
+      "z": 270
+    },
+    "facing=south,axis=x": {
+      "model": "gaiadimension:block/magnetic_splitter",
+      "x": 270,
+      "z": 270
+    },
+    "facing=west,axis=x": {
+      "model": "gaiadimension:block/magnetic_splitter",
+      "x": 0,
+      "z": 270
+    }
+  }
+}

@@ -3,10 +3,13 @@ package androsa.gaiadimension.registry.registration;
 import androsa.gaiadimension.GaiaDimensionMod;
 import androsa.gaiadimension.item.ConstructKitItem;
 import androsa.gaiadimension.item.tools.GaiaStaffItem;
+import com.mojang.serialization.Codec;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.world.item.component.ItemContainerContents;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -17,6 +20,7 @@ public class ModDataComponents {
 
     public static final DeferredRegister.DataComponents DATA_COMPONENTS = DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, GaiaDimensionMod.MODID);
 
+    //Mookaite
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<UUID>> MOOKAITE_UUID = DATA_COMPONENTS.registerComponentType("mookaite_uuid",
             builder -> builder.persistent(UUIDUtil.CODEC).networkSynchronized(UUIDUtil.STREAM_CODEC));
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<UUID>> OPALITE_UUID = DATA_COMPONENTS.registerComponentType("opalite_uuid",
@@ -32,4 +36,7 @@ public class ModDataComponents {
             builder -> builder.persistent(GaiaStaffItem.Behavior.CODEC).networkSynchronized(GaiaStaffItem.Behavior.STREAM_CODEC).cacheEncoding());
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<GaiaStaffItem.Stat>> STAFF_STAT = DATA_COMPONENTS.registerComponentType("staff_stat",
             builder -> builder.persistent(GaiaStaffItem.Stat.CODEC).networkSynchronized(GaiaStaffItem.Stat.STREAM_CODEC).cacheEncoding());
+    //Other
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<BlockPos>> MAGNET_INPUT = DATA_COMPONENTS.registerComponentType("magnet_input",
+            builder -> builder.persistent(BlockPos.CODEC).networkSynchronized(BlockPos.STREAM_CODEC));
 }

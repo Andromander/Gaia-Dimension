@@ -32,7 +32,10 @@ public class GaiaModelProvider extends ModelProvider {
             ModBlocks.sombre_cacti.get(),
             ModBlocks.malachite_guard_spawner.get(),
             ModBlocks.augmenter.get(),
-            ModBlocks.charged_mineral.get());
+            ModBlocks.charged_mineral.get(),
+            ModBlocks.magnetic_generator.get(),
+            ModBlocks.magnetic_transmitter.get(),
+            ModBlocks.magnetic_splitter.get());
     public static final Set<Item> IGNORED_ITEMS = ImmutableSet.of(
             ModBlocks.tall_golden_grass.asItem(),
             ModBlocks.glamelea.asItem(),

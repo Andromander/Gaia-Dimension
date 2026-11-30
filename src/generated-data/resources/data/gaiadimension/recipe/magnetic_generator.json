@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "gaiadimension:hematite",
+    "$": "gaiadimension:scaynyx_ingot",
+    "%": "gaiadimension:magnetite",
+    "*": "gaiadimension:vustryx_ingot"
+  },
+  "pattern": [
+    "***",
+    "#*%",
+    "$$$"
+  ],
+  "result": {
+    "id": "gaiadimension:magnetic_generator"
+  }
+}

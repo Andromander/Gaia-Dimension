@@ -1,0 +1,23 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "bottom": "gaiadimension:block/magnetic_generator_bottom",
+    "top": "gaiadimension:block/magnetic_generator_top_powered",
+    "front": "gaiadimension:block/magnetic_generator_front_powered",
+    "back": "gaiadimension:block/magnetic_generator_back_powered",
+    "side": "gaiadimension:block/magnetic_generator_side",
+    "particle": "gaiadimension:block/magnetic_generator_side"
+  },
+  "elements": [{
+    "from": [ 0, 0, 0 ],
+    "to": [ 16, 16, 16 ],
+    "faces": {
+      "down":  { "texture": "#bottom", "cullface": "down" },
+      "up":    { "texture": "#top", "cullface": "up" },
+      "north": { "texture": "#front", "cullface": "north" },
+      "south": { "texture": "#back", "cullface": "south" },
+      "west":  { "texture": "#side", "cullface": "west" },
+      "east":  { "texture": "#side", "cullface": "east" }
+    }
+  }]
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_magnetite_rod": {
+      "conditions": {
+        "items": [
+          {
+            "items": "gaiadimension:magnetite_rod"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "gaiadimension:tuning_fork"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_magnetite_rod"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "gaiadimension:tuning_fork"
+    ]
+  }
+}

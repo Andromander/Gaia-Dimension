@@ -3,6 +3,10 @@ package androsa.gaiadimension.registry.registration;
 import androsa.gaiadimension.GaiaDimensionMod;
 import androsa.gaiadimension.block.blockentity.*;
 import androsa.gaiadimension.block.blockentity.boss.MalachiteGuardSpawnerBlockEntity;
+import androsa.gaiadimension.block.blockentity.magnetism.GeneratorBlockEntity;
+import androsa.gaiadimension.block.blockentity.magnetism.SignalReceivingBlockEntity;
+import androsa.gaiadimension.block.blockentity.magnetism.SplitterBlockEntity;
+import androsa.gaiadimension.block.blockentity.magnetism.TransmitterBlockEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -30,6 +34,15 @@ public class ModBlockEntities {
             "restructurer", () -> new BlockEntityType<>(RestructurerBlockEntity::new, ModBlocks.restructurer.get()));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SmallCrateBlockEntity>> SMALL_CRATE = TILE_ENTITIES.register(
             "small_crate", () -> new BlockEntityType<>(SmallCrateBlockEntity::new, ModBlocks.crude_storage_crate.get()));
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GeneratorBlockEntity>> MAGNETIC_GENERATOR = TILE_ENTITIES.register(
+            "magnetic_generator", () -> new BlockEntityType<>(GeneratorBlockEntity::new, ModBlocks.magnetic_generator.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TransmitterBlockEntity>> MAGNETIC_TRANSMITTER = TILE_ENTITIES.register(
+            "magnetic_transmitter", () -> new BlockEntityType<>(TransmitterBlockEntity::new, ModBlocks.magnetic_transmitter.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SplitterBlockEntity>> MAGNETIC_SPLITTER = TILE_ENTITIES.register(
+            "magnetic_splitter", () -> new BlockEntityType<>(SplitterBlockEntity::new, ModBlocks.magnetic_splitter.get()));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SignalReceivingBlockEntity>> MAGNETIC_LAMP = TILE_ENTITIES.register(
+            "magnetic_lamp", () -> new BlockEntityType<>(SignalReceivingBlockEntity::lamp, ModBlocks.hematite_lamp.get(), ModBlocks.magnetite_lamp.get()));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MalachiteGuardSpawnerBlockEntity>> MALACHITE_SPAWNER = TILE_ENTITIES.register(
             "malachite_spawner", () -> new BlockEntityType<>(MalachiteGuardSpawnerBlockEntity::new, ModBlocks.malachite_guard_spawner.get()));

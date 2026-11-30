@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "gaiadimension:block/magnetite_lamp"
+    },
+    "powered=true": {
+      "model": "gaiadimension:block/magnetite_lamp_powered"
+    }
+  }
+}

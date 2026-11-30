@@ -146,6 +146,9 @@
     "gaiadimension:opalite_block",
     "gaiadimension:celestine_block",
     "gaiadimension:celestine_ore",
-    "gaiadimension:magnetite_block"
+    "gaiadimension:magnetite_block",
+    "gaiadimension:magnetic_generator",
+    "gaiadimension:hematite_lamp",
+    "gaiadimension:magnetite_lamp"
   ]
 }

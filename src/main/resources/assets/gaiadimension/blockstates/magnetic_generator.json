@@ -1,0 +1,36 @@
+{
+  "variants": {
+    "facing=north,powered=false": {
+      "model": "gaiadimension:block/magnetic_generator",
+      "y": 180
+    },
+    "facing=east,powered=false": {
+      "model": "gaiadimension:block/magnetic_generator",
+      "y": 270
+    },
+    "facing=south,powered=false": {
+      "model": "gaiadimension:block/magnetic_generator",
+      "y": 0
+    },
+    "facing=west,powered=false": {
+      "model": "gaiadimension:block/magnetic_generator",
+      "y": 90
+    },
+    "facing=north,powered=true": {
+      "model": "gaiadimension:block/magnetic_generator_powered",
+      "y": 180
+    },
+    "facing=east,powered=true": {
+      "model": "gaiadimension:block/magnetic_generator_powered",
+      "y": 270
+    },
+    "facing=south,powered=true": {
+      "model": "gaiadimension:block/magnetic_generator_powered",
+      "y": 0
+    },
+    "facing=west,powered=true": {
+      "model": "gaiadimension:block/magnetic_generator_powered",
+      "y": 90
+    }
+  }
+}

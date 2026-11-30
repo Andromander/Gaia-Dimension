@@ -230,6 +230,7 @@ public class GaiaItemModels extends GaiaItemModelProvider {
         flatItem(ModItems.agate_arrow);
         flatItem(ModItems.mock_malachite);
         magicStaff(ModItems.magic_staff, itemModels);
+        tuningFork(ModItems.tuning_fork, itemModels);
 
         heldItem(ModItems.malachite_guard_baton);
         heldItem(ModItems.apex_predator_mace);

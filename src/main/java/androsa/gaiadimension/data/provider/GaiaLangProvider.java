@@ -34,6 +34,14 @@ public abstract class GaiaLangProvider extends LanguageProvider {
         add("advancements.gaia." + key + ".description", description);
     }
 
+    public void addBlockSubtitle(String block, String key,  String desc) {
+        addSubtitle("block." + block + "." + key, desc);
+    }
+
+    public void addItemSubtitle(String item, String key, String desc) {
+        addSubtitle("item." + item + "." + key, desc);
+    }
+
     public void addEntitySubtitles(String entity, String name) {
         addSubtitle("entity." + entity + ".hurt", name + " hurts");
         addSubtitle("entity." + entity + ".death", name + " dies");

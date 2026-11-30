@@ -12,6 +12,10 @@ public class ModSounds {
 
     public static final DeferredRegister<SoundEvent> SOUND_EVENTS = DeferredRegister.create(Registries.SOUND_EVENT, GaiaDimensionMod.MODID);
 
+    public static final Supplier<SoundEvent> MAGNETIC_GENERATOR_ON                = makeBlockSound("magnetic_generator", "on");
+    public static final Supplier<SoundEvent> MAGNETIC_GENERATOR_OFF               = makeBlockSound("magnetic_generator", "off");
+    public static final Supplier<SoundEvent> TUNING_FORK_USE                      = makeItemSound("tuning_fork", "use");
+    public static final Supplier<SoundEvent> TUNING_FORK_FAIL                     = makeItemSound("tuning_fork", "fail");
     public static final Supplier<SoundEvent> STURDY_PEBBLE_THROW                  = makeEntitySound("sturdy_pebble", "throw");
     public static final Supplier<SoundEvent> ENTITY_AGATE_GOLEM_DEATH             = makeDeathSound("agate_golem");
     public static final Supplier<SoundEvent> ENTITY_AGATE_GOLEM_HURT              = makeHurtSound("agate_golem");
@@ -95,6 +99,14 @@ public class ModSounds {
     public static final Supplier<SoundEvent> ENTITY_MAGIC_PROJECTILE_EXPLODE      = makeEntitySound("magic_projectile", "explode");
     public static final Supplier<SoundEvent> ENTITY_MOSS_AGATE_MONITOR_DEATH      = makeDeathSound("moss_agate_monitor");
     public static final Supplier<SoundEvent> ENTITY_MOSS_AGATE_MONITOR_HURT       = makeHurtSound("moss_agate_monitor");
+
+    private static Supplier<SoundEvent> makeBlockSound(String name, String suffix) {
+        return makeSound("block." + name + "." + suffix);
+    }
+
+    private static Supplier<SoundEvent> makeItemSound(String name, String suffix) {
+        return makeSound("item." + name + "." + suffix);
+    }
 
     private static Supplier<SoundEvent> makeAmbientSound(String name) {
         return makeEntitySound(name, "ambient");

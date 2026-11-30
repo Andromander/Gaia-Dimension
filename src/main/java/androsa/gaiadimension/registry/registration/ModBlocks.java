@@ -2,14 +2,20 @@ package androsa.gaiadimension.registry.registration;
 
 import androsa.gaiadimension.GaiaDimensionMod;
 import androsa.gaiadimension.block.*;
+import androsa.gaiadimension.block.magnetic.MagneticGeneratorBlock;
+import androsa.gaiadimension.block.magnetic.MagneticLampBlock;
+import androsa.gaiadimension.block.magnetic.MagneticSplitterBlock;
+import androsa.gaiadimension.block.magnetic.MagneticTransmitterBlock;
 import androsa.gaiadimension.item.ScaynyxBucketItem;
 import androsa.gaiadimension.registry.bootstrap.GaiaFeatures;
 import androsa.gaiadimension.registry.helpers.PropertiesHandler;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.dispenser.BlockSource;
 import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
 import net.minecraft.core.dispenser.DispenseItemBehavior;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.ColorRGBA;
@@ -17,6 +23,8 @@ import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
@@ -32,6 +40,7 @@ import org.jetbrains.annotations.Nullable;
 import org.jspecify.annotations.NullMarked;
 
 import java.util.Optional;
+import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
@@ -432,6 +441,13 @@ public class ModBlocks {
     public static final DeferredBlock<SaplingBlock> aura_sapling = register("aura_sapling", props -> new GaiaSaplingBlock(GaiaFeatures.Trees.AURA, props), PropertiesHandler.saplingProps(MapColor.SNOW));
     public static final DeferredBlock<SaplingBlock> golden_sapling = register("golden_sapling", props -> new GaiaSaplingBlock(GaiaFeatures.Trees.GOLDEN, props), PropertiesHandler.saplingProps(MapColor.GOLD));
 
+    //Magnetic
+    public static final DeferredBlock<Block> magnetic_generator = makeMagnetic("magnetic_generator", MagneticGeneratorBlock::new, PropertiesHandler.basicProps(MapColor.TERRACOTTA_PURPLE, SoundType.COPPER, 2.0F, 10.0F));
+    public static final DeferredBlock<Block> magnetic_transmitter = makeMagnetic("magnetic_transmitter", MagneticTransmitterBlock::new, Properties.of().instabreak().sound(SoundType.COPPER));
+    public static final DeferredBlock<Block> magnetic_splitter = makeMagnetic("magnetic_splitter", MagneticSplitterBlock::new, Properties.of().instabreak().sound(SoundType.COPPER));
+    public static final DeferredBlock<Block> hematite_lamp = makeMagnetic("hematite_lamp", props -> new MagneticLampBlock(props, 10), PropertiesHandler.basicProps(MapColor.COLOR_GRAY, SoundType.COPPER, 2.0F, 5.0F));
+    public static final DeferredBlock<Block> magnetite_lamp = makeMagnetic("magnetite_lamp", props -> new MagneticLampBlock(props, 15), PropertiesHandler.basicProps(MapColor.COLOR_LIGHT_GRAY, SoundType.COPPER, 2.0F, 5.0F));
+
     //Flower Pots
     public static final DeferredBlock<FlowerPotBlock> potted_thiscus = registerFlowerPot(thiscus);
     public static final DeferredBlock<FlowerPotBlock> potted_ouzium = registerFlowerPot(ouzium);
@@ -472,6 +488,10 @@ public class ModBlocks {
         return register(name, SlabBlock::new, props(props, name), burn);
     }
 
+    private static DeferredBlock<Block> makeMagnetic(String name, Function<Properties, ? extends Block> func, Properties props) {
+        return register(name, func, props, i -> registerMagnetic(name, i));
+    }
+
     private static DeferredBlock<Block> register(String name, Properties props) {
         return register(name, props, 0);
     }
@@ -509,6 +529,16 @@ public class ModBlocks {
             @Override
             public int getBurnTime(ItemStack itemStack, @Nullable RecipeType<?> recipeType, FuelValues fuelValues) {
                 return burnTime;
+            }
+        };
+    }
+
+    private static <T extends Block> Supplier<BlockItem> registerMagnetic(String name, final Supplier<T> block) {
+        return () -> new BlockItem(block.get(), new Item.Properties().useBlockDescriptionPrefix().setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(GaiaDimensionMod.MODID, name)))) {
+            @Override
+            @Deprecated
+            public void appendHoverText(ItemStack itemStack, TooltipContext context, TooltipDisplay display, Consumer<Component> builder, TooltipFlag tooltipFlag) {
+                builder.accept(Component.translatable(this.getDescriptionId() + ".tooltip").withStyle(ChatFormatting.GRAY));
             }
         };
     }

@@ -1,0 +1,54 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "bottom": "gaiadimension:block/magnetic_transmitter_bottom",
+    "top": "gaiadimension:block/magnetic_transmitter_top",
+    "front": "gaiadimension:block/magnetic_transmitter_front",
+    "side": "gaiadimension:block/magnetic_transmitter_side",
+    "particle": "gaiadimension:block/magnetic_transmitter_front"
+  },
+  "elements": [{
+    "from": [ 7, 0, 7 ],
+    "to": [ 9, 8, 9 ],
+    "faces": {
+      "down":  { "texture": "#bottom", "cullface": "down" },
+      "north": { "texture": "#front" },
+      "south": { "texture": "#front" },
+      "west":  { "texture": "#side" },
+      "east":  { "texture": "#side" }
+    }
+  }, {
+    "from": [ 5, 8, 7 ],
+    "to": [ 11, 9, 9 ],
+    "faces": {
+      "down":  { "texture": "#bottom" },
+      "up":    { "texture": "#top" },
+      "north": { "texture": "#front" },
+      "south": { "texture": "#front" },
+      "west":  { "texture": "#side" },
+      "east":  { "texture": "#side" }
+    }
+  }, {
+    "from": [ 5, 9, 7 ],
+    "to": [ 6, 13, 9 ],
+    "faces": {
+      "down":  { "texture": "#bottom" },
+      "up":    { "texture": "#top" },
+      "north": { "texture": "#front" },
+      "south": { "texture": "#front" },
+      "west":  { "texture": "#side" },
+      "east":  { "texture": "#side" }
+    }
+  }, {
+    "from": [ 10, 9, 7 ],
+    "to": [ 11, 13, 9 ],
+    "faces": {
+      "down":  { "texture": "#bottom" },
+      "up":    { "texture": "#top" },
+      "north": { "texture": "#front" },
+      "south": { "texture": "#front" },
+      "west":  { "texture": "#side" },
+      "east":  { "texture": "#side" }
+    }
+  }]
+}
