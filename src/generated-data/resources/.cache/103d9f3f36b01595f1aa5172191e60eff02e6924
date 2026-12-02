@@ -1,4 +1,4 @@
-// 26.1.2	2026-09-18T22:29:54.7108449	Registries
+// 26.1.2	2026-12-02T16:11:44.2899164	Registries
 56d72770b020b85f72c305522124360858cbe607 data/gaiadimension/damage_type/corruption.json
 4351f8a9e71915bc1dac5096bc14d7770aaa0cb4 data/gaiadimension/damage_type/electric_magic.json
 a1e930106447e88a8543df5b23b57cfb80a32144 data/gaiadimension/damage_type/energetic.json
@@ -11,7 +11,7 @@ fabd7f085894b585a78435b4771454b6036d241e data/gaiadimension/damage_type/malachit
 20964f7daaba0667ac0e8941966351194bd361a1 data/gaiadimension/damage_type/poison_magic.json
 f90004ec2c2661cd6f96f4773fda5e63e1354d21 data/gaiadimension/damage_type/static.json
 06fa0206a9f7743130a7f6eb58ad88fc2bae06c9 data/gaiadimension/dimension/gaia_dimension.json
-fb0d0738dcfdd8e2623d2f59a17429ab2d28d49c data/gaiadimension/dimension_type/gaia_dimension.json
+b4f41f7dc9e195076e67b326bc59adca5dd81485 data/gaiadimension/dimension_type/gaia_dimension.json
 89cf7969ee4f61a7c6255852e3b16079ba3c845a data/gaiadimension/worldgen/biome/blue_agate_taiga.json
 d66c47f4b5e95da32a1d5cea4a8d1062cdd46487 data/gaiadimension/worldgen/biome/crystal_plains.json
 b7696d97e8157a84fd0ded22d73a795487625a58 data/gaiadimension/worldgen/biome/fossil_woodland.json

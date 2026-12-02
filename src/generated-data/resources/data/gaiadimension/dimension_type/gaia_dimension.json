@@ -12,7 +12,7 @@
     "minecraft:gameplay/nether_portal_spawns_piglin": false,
     "minecraft:gameplay/piglins_zombify": true,
     "minecraft:gameplay/respawn_anchor_works": true,
-    "minecraft:visual/cloud_height": 255.0,
+    "minecraft:visual/ambient_light_color": "#0a0a0a",
     "minecraft:visual/fog_color": "#eab2e0",
     "minecraft:visual/moon_angle": 270.0,
     "minecraft:visual/moon_phase": "full_moon",

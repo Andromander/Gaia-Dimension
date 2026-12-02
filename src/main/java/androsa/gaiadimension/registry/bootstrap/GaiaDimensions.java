@@ -74,6 +74,7 @@ public class GaiaDimensions {
                 DimensionType.Skybox.OVERWORLD, //skybox
                 CardinalLighting.Type.DEFAULT, //cardinalLightType
                 EnvironmentAttributeMap.builder() //attributes
+                        .set(EnvironmentAttributes.AMBIENT_LIGHT_COLOR, -16119286)
                         .set(EnvironmentAttributes.BED_RULE, new BedRule(BedRule.Rule.NEVER, BedRule.Rule.ALWAYS, false, Optional.empty()))
                         .set(EnvironmentAttributes.CAN_PILLAGER_PATROL_SPAWN, false)
                         .set(EnvironmentAttributes.CAN_START_RAID, false)
