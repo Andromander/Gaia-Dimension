@@ -13,6 +13,7 @@ import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.util.ARGB;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.attribute.BedRule;
 import net.minecraft.world.attribute.EnvironmentAttributeMap;
@@ -78,7 +79,8 @@ public class GaiaDimensions {
                         .set(EnvironmentAttributes.BED_RULE, new BedRule(BedRule.Rule.NEVER, BedRule.Rule.ALWAYS, false, Optional.empty()))
                         .set(EnvironmentAttributes.CAN_PILLAGER_PATROL_SPAWN, false)
                         .set(EnvironmentAttributes.CAN_START_RAID, false)
-                        .set(EnvironmentAttributes.CLOUD_HEIGHT, 255.0F)
+                        .set(EnvironmentAttributes.CLOUD_HEIGHT, 190.0F)
+                        .set(EnvironmentAttributes.CLOUD_COLOR, ARGB.colorFromFloat(0.8F, 0.9F, 0.7F, 1.0F))
                         .set(EnvironmentAttributes.FAST_LAVA, true)
                         .set(EnvironmentAttributes.FOG_COLOR, 15381216)
                         .set(EnvironmentAttributes.MONSTERS_BURN, true)

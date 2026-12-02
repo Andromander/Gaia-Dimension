@@ -13,6 +13,8 @@
     "minecraft:gameplay/piglins_zombify": true,
     "minecraft:gameplay/respawn_anchor_works": true,
     "minecraft:visual/ambient_light_color": "#0a0a0a",
+    "minecraft:visual/cloud_color": "#cce5b2ff",
+    "minecraft:visual/cloud_height": 190.0,
     "minecraft:visual/fog_color": "#eab2e0",
     "minecraft:visual/moon_angle": 270.0,
     "minecraft:visual/moon_phase": "full_moon",

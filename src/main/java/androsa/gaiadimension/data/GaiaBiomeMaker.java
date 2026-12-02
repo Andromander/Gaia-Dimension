@@ -10,6 +10,7 @@ import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.util.ARGB;
 import net.minecraft.world.attribute.EnvironmentAttributes;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.biome.Biome;
@@ -203,7 +204,8 @@ public class GaiaBiomeMaker extends GaiaBiomeProvider {
                                         .addSpawn(MobCategory.MONSTER, 10, mobData(ModEntities.CONTORTED_NAGA, 2, 3))))
                         .temperature(0.55F)
                         .setAttribute(EnvironmentAttributes.FOG_COLOR, 12352044)
-                        .setAttribute(EnvironmentAttributes.SKY_COLOR, 2236962));
+                        .setAttribute(EnvironmentAttributes.SKY_COLOR, 2236962)
+                        .setAttribute(EnvironmentAttributes.CLOUD_COLOR, ARGB.colorFromFloat(0.8F, 0.25F, 0.2F, 0.15F)));
     }
 
     public static Biome makeCrystalPlains(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
@@ -296,7 +298,8 @@ public class GaiaBiomeMaker extends GaiaBiomeProvider {
                                 .addSpawn(MobCategory.CREATURE, 20, mobData(ModEntities.AUREATE_EVRAUN, 1, 2))))
                         .temperature(0.3F)
                         .setAttribute(EnvironmentAttributes.FOG_COLOR, 13801728)
-                        .setAttribute(EnvironmentAttributes.SKY_COLOR, 3415307));
+                        .setAttribute(EnvironmentAttributes.SKY_COLOR, 3415307)
+                        .setAttribute(EnvironmentAttributes.CLOUD_COLOR, ARGB.colorFromFloat(0.8F, 0.8F, 0.75F, 0.5F)));
     }
 
     public static Biome makeGoldenForest(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
@@ -309,7 +312,8 @@ public class GaiaBiomeMaker extends GaiaBiomeProvider {
                                 .addSpawn(MobCategory.CREATURE, 20, mobData(ModEntities.AUREATE_EVRAUN, 1, 2))))
                         .temperature(0.3F)
                         .setAttribute(EnvironmentAttributes.FOG_COLOR, 13801728)
-                        .setAttribute(EnvironmentAttributes.SKY_COLOR, 3415307));
+                        .setAttribute(EnvironmentAttributes.SKY_COLOR, 3415307)
+                        .setAttribute(EnvironmentAttributes.CLOUD_COLOR, ARGB.colorFromFloat(0.8F, 0.8F, 0.75F, 0.5F)));
     }
 
     public static Biome makeGoldenPlains(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
@@ -322,7 +326,8 @@ public class GaiaBiomeMaker extends GaiaBiomeProvider {
                                 .addSpawn(MobCategory.CREATURE, 20, mobData(ModEntities.AUREATE_EVRAUN, 1, 2))))
                         .temperature(0.3F)
                         .setAttribute(EnvironmentAttributes.FOG_COLOR, 13801728)
-                        .setAttribute(EnvironmentAttributes.SKY_COLOR, 3415307));
+                        .setAttribute(EnvironmentAttributes.SKY_COLOR, 3415307)
+                        .setAttribute(EnvironmentAttributes.CLOUD_COLOR, ARGB.colorFromFloat(0.8F, 0.8F, 0.75F, 0.5F)));
     }
 
     public static Biome makeGoldenMarsh(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
@@ -334,7 +339,8 @@ public class GaiaBiomeMaker extends GaiaBiomeProvider {
                                 .addSpawn(MobCategory.CREATURE, 20, mobData(ModEntities.AUREATE_EVRAUN, 1, 2))))
                         .temperature(0.3F)
                         .setAttribute(EnvironmentAttributes.FOG_COLOR, 13801728)
-                        .setAttribute(EnvironmentAttributes.SKY_COLOR, 3415307));
+                        .setAttribute(EnvironmentAttributes.SKY_COLOR, 3415307)
+                        .setAttribute(EnvironmentAttributes.CLOUD_COLOR, ARGB.colorFromFloat(0.8F, 0.8F, 0.75F, 0.5F)));
     }
 
     public static Biome makeGoldenSands(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {
@@ -346,7 +352,8 @@ public class GaiaBiomeMaker extends GaiaBiomeProvider {
                                 .addSpawn(MobCategory.CREATURE, 20, mobData(ModEntities.AUREATE_EVRAUN, 1, 2))))
                         .temperature(0.7F)
                         .setAttribute(EnvironmentAttributes.FOG_COLOR, 13801728)
-                        .setAttribute(EnvironmentAttributes.SKY_COLOR, 3415307));
+                        .setAttribute(EnvironmentAttributes.SKY_COLOR, 3415307)
+                        .setAttribute(EnvironmentAttributes.CLOUD_COLOR, ARGB.colorFromFloat(0.8F, 0.8F, 0.75F, 0.5F)));
     }
 
     public static Biome makeMookaite(HolderGetter<PlacedFeature> features, HolderGetter<ConfiguredWorldCarver<?>> carvers) {

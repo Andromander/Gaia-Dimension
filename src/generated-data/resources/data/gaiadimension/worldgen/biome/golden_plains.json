@@ -1,5 +1,6 @@
 {
   "attributes": {
+    "minecraft:visual/cloud_color": "#ccccbf7f",
     "minecraft:visual/fog_color": "#d29900",
     "minecraft:visual/sky_color": "#341d0b"
   },
