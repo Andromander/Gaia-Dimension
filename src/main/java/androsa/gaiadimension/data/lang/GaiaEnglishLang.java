@@ -22,13 +22,13 @@ public abstract class GaiaEnglishLang extends GaiaLangProvider {
         addBlock(ModBlocks.keystone_block, "Keystone Block");
         addBlock(ModBlocks.gold_fire, "Gold Fire");
         addBlock(ModBlocks.pyrite_torch, "Pyrite Torch");
-        addBlock(ModBlocks.agate_crafting_table, "Agate Crafting Table");
-        addBlock(ModBlocks.crude_storage_crate, "Crude Storage Crate");
-        addBlock(ModBlocks.mega_storage_crate, "Mega Storage Crate");
-        addBlock(ModBlocks.gaia_stone_furnace, "Gaia Stone Furnace");
-        addBlock(ModBlocks.restructurer, "Restructurer");
-        addBlock(ModBlocks.purifier, "Purifier");
-        addBlock(ModBlocks.augmenter, "Augmenter");
+        addContainer(ModBlocks.agate_crafting_table, "Agate Crafting Table", "crafting", "Crafting");
+        addContainer(ModBlocks.crude_storage_crate, "Crude Storage Crate", "small_crate", "Crude Storage");
+        addContainer(ModBlocks.mega_storage_crate, "Mega Storage Crate", "large_crate", "Mega Storage");
+        addContainer(ModBlocks.gaia_stone_furnace, "Gaia Stone Furnace", "gaia_stone_furnace", "Gaia Stone Furnace");
+        addContainer(ModBlocks.restructurer, "Restructurer", "restructurer", "Restructurer");
+        addContainer(ModBlocks.purifier, "Purifier", "purifier", "Purifier");
+        addContainer(ModBlocks.augmenter, "Augmenter", "augmenter", "Augmenter");
 
         addFluid(ModBlocks.mineral_water, ModFluids.MINERAL_WATER, "Mineral Water");
         addFluid(ModBlocks.superhot_magma, ModFluids.SUPERHOT_MAGMA, "Superhot Magma");
@@ -566,6 +566,11 @@ public abstract class GaiaEnglishLang extends GaiaLangProvider {
 
     //Dear Americans: cope and seethe already so we can have one English
     public abstract void genSpecific();
+
+    public void addContainer(Supplier<? extends Block> block, String name, String key, String title) {
+        addBlock(block, name);
+        add("gaiadimension.container." + key, title);
+    }
 
     public void addSoil(Supplier<? extends Block> block, String name) {
         addBlock(block, name + " Soil");
