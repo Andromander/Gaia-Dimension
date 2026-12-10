@@ -1,4 +1,4 @@
-// 26.1.2	2026-11-29T18:37:53.5686898	Tags for minecraft:block mod id gaiadimension
+// 26.2	2026-12-05T17:57:02.7663466	Tags for minecraft:block mod id gaiadimension
 a0f6d052fb3fbfa78856319e5a0690260f5f1324 data/c/tags/block/glass_blocks.json
 a7ed70e3ad0e271c909551aa96f7973f1e0bd6b0 data/c/tags/block/ores.json
 4b8f45b473a841817cf09db0adaba060881f30e6 data/c/tags/block/ore/blue_opal.json
@@ -56,7 +56,7 @@ fd8e2693b0608b474f1f5d748e2c5446606a9c42 data/gaiadimension/tags/block/burnt_log
 60bb97d98f99a3585b7230ea50d99ce8565468de data/gaiadimension/tags/block/crystal_fungi_surface_placeable.json
 4bdaba1b7376284767884597916b1ddc88988574 data/gaiadimension/tags/block/fossilized_logs.json
 1cd062210289b860829029d2daf5ddc6dca72920 data/gaiadimension/tags/block/gaia_bricks.json
-98c660adb59aba0d98ef8249d33ca78a29fc22dd data/gaiadimension/tags/block/gaia_carver_replaceables.json
+86242aec5a0dd4c86f1592f2edb456d30292133f data/gaiadimension/tags/block/gaia_carver_replaceables.json
 7864e762839f6573dba46f01a9a69fcca9c81f0b data/gaiadimension/tags/block/gaia_grass.json
 3ce55e17bfcf612bc2014b590014274f7c173b7b data/gaiadimension/tags/block/gaia_plants.json
 5d675540979ab54efa418710199760b5ea07b6a3 data/gaiadimension/tags/block/gaia_soil.json
@@ -87,7 +87,7 @@ a7ef6957fa3ffe8f9a1b4c73f0480355bc02054a data/gaiadimension/tags/block/jet_brick
 2e93564739d6ff64a6824fdc175143eefcb32969 data/gaiadimension/tags/block/purple_agate_logs.json
 ba94fa6f317f3bb29ff4fc1b621cb40707319a72 data/minecraft/tags/block/beacon_base_blocks.json
 7d8f7d1f2a54e893d9f056d61f45e40228f1e0e2 data/minecraft/tags/block/climbable.json
-e15e030753f19d9c17378eb5144c0702fa7ea295 data/minecraft/tags/block/dirt.json
+ee268dd70012d16e8921316262966d170f47a6ff data/minecraft/tags/block/dirt.json
 d7aa0b20e52010ea03d8440a2fcff4c1672182c2 data/minecraft/tags/block/flower_pots.json
 e0a5ebfc298d52b6f4a5832eaea6015572e4ca25 data/minecraft/tags/block/guarded_by_piglins.json
 5fa2c7b62e723bd216e94ee128ea84bb8a58f34a data/minecraft/tags/block/impermeable.json

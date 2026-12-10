@@ -8,6 +8,7 @@ import androsa.gaiadimension.world.gen.structure.pieces.MalachiteWatchtowerPiece
 import androsa.gaiadimension.world.gen.structure.pieces.MiniTowerPieces;
 import androsa.gaiadimension.world.gen.structure.processor.BlockDegradeProcessor;
 import androsa.gaiadimension.world.gen.structure.processor.MalachiteDegradeProcessor;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
@@ -22,7 +23,7 @@ import net.minecraft.world.level.levelgen.structure.TerrainAdjustment;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadType;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import org.jspecify.annotations.NullMarked;
@@ -34,7 +35,7 @@ import java.util.function.Supplier;
 public final class ModStructures {
 
     public static final DeferredRegister<StructureType<?>> STRUCTURE_TYPES = DeferredRegister.create(Registries.STRUCTURE_TYPE, GaiaDimensionMod.MODID);
-    public static final DeferredRegister<StructureProcessorType<?>> STRUCTURE_PROCESSORS = DeferredRegister.create(Registries.STRUCTURE_PROCESSOR, GaiaDimensionMod.MODID);
+    public static final DeferredRegister<MapCodec<? extends StructureProcessor>> STRUCTURE_PROCESSORS = DeferredRegister.create(Registries.STRUCTURE_PROCESSOR, GaiaDimensionMod.MODID);
     public static final DeferredRegister<StructurePieceType> STRUCTURE_PIECES = DeferredRegister.create(Registries.STRUCTURE_PIECE, GaiaDimensionMod.MODID);
 
     public static final DeferredHolder<StructureType<?>, StructureType<MiniTowerStructure>> MINI_TOWER_TYPE = STRUCTURE_TYPES.register("mini_tower", () -> () -> MiniTowerStructure.CODEC);
@@ -46,8 +47,8 @@ public final class ModStructures {
     public static final ResourceKey<StructureSet> MINI_TOWER_SET = makeSet("mini_tower");
     public static final ResourceKey<StructureSet> MALACHITE_WATCHTOWER_SET = makeSet("malachite_watchtower");
 
-    public static final DeferredHolder<StructureProcessorType<?>, StructureProcessorType<BlockDegradeProcessor>> BLOCK_DEGRADE = STRUCTURE_PROCESSORS.register("block_degrade", () -> () -> BlockDegradeProcessor.CODEC);
-    public static final DeferredHolder<StructureProcessorType<?>, StructureProcessorType<MalachiteDegradeProcessor>> MALACHITE_DEGRADE = STRUCTURE_PROCESSORS.register("malachite_degrade", () -> () -> MalachiteDegradeProcessor.CODEC);
+    public static final DeferredHolder<MapCodec<? extends StructureProcessor>, MapCodec<BlockDegradeProcessor>> BLOCK_DEGRADE = STRUCTURE_PROCESSORS.register("block_degrade", () -> BlockDegradeProcessor.CODEC);
+    public static final DeferredHolder<MapCodec<? extends StructureProcessor>, MapCodec<MalachiteDegradeProcessor>> MALACHITE_DEGRADE = STRUCTURE_PROCESSORS.register("malachite_degrade", () -> MalachiteDegradeProcessor.CODEC);
 
     public static final DeferredHolder<StructurePieceType, StructurePieceType> MITO = STRUCTURE_PIECES.register("mito", piece(MiniTowerPieces.Piece::new));
     public static final DeferredHolder<StructurePieceType, StructurePieceType> MAWA = STRUCTURE_PIECES.register("mawa", piece(MalachiteWatchtowerPieces.Piece::new));

@@ -45,7 +45,7 @@ public class MarkuzarPlant extends Mob {
     }
 
     @Override
-    public void knockback(double distance, double x, double y) { }
+    public void knockback(double distance, double x, double y, DamageSource source, float damage) { }
 
     @Override
     public void move(MoverType type, Vec3 pos) {

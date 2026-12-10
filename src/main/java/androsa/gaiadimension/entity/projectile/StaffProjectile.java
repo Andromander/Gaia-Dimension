@@ -144,13 +144,17 @@ public class StaffProjectile extends AbstractHurtingProjectile {
     protected void onHitEntity(EntityHitResult result) {
         super.onHitEntity(result);
         Entity entity = result.getEntity();
+        DamageSource damageSource = this.damageSources().source(this.getElement().getDamage());
+        float damage = this.getStat() == GaiaStaffItem.Stat.POWER ? 6.0F : 4.0F;
 
-        entity.hurt(this.damageSources().source(this.getElement().getDamage()), this.getStat() == GaiaStaffItem.Stat.POWER ? 6.0F : 4.0F);
+        entity.hurt(damageSource, damage);
 
         if (entity instanceof LivingEntity living && this.getStat() == GaiaStaffItem.Stat.FORCE) {
             living.knockback(1.0F,
                     -Mth.sin(this.getYRot() * ((float)Math.PI / 180F)),
-                    Mth.cos(this.getYRot() * ((float)Math.PI / 180F)));
+                    Mth.cos(this.getYRot() * ((float)Math.PI / 180F)),
+                    damageSource,
+                    damage);
         }
     }
 

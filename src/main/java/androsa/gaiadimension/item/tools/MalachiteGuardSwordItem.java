@@ -1,20 +1,29 @@
 package androsa.gaiadimension.item.tools;
 
+import androsa.gaiadimension.GaiaDimensionMod;
 import androsa.gaiadimension.registry.values.GaiaToolMaterials;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
-import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.component.TooltipDisplay;
 
 import java.util.function.Consumer;
 
 public class MalachiteGuardSwordItem extends Item {
 
+    public static final Identifier KNOCKBACK_ID = Identifier.fromNamespaceAndPath(GaiaDimensionMod.MODID, "base_knockback");
+
     public MalachiteGuardSwordItem(Properties props) {
-        super(props.sword(GaiaToolMaterials.MALACHITE, 3, -3.0F));
+        super(props.sword(GaiaToolMaterials.MALACHITE, 3, -3.0F)
+                .attributes(ItemAttributeModifiers.builder()
+                        .add(Attributes.ATTACK_KNOCKBACK, new AttributeModifier(KNOCKBACK_ID, 1.0F, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
+                        .build()));
     }
 
     @Override
@@ -27,12 +36,5 @@ public class MalachiteGuardSwordItem extends Item {
     @Override
     public boolean isCombineRepairable(ItemStack stack) {
         return false;
-    }
-
-    @Override
-    public void hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
-        target.knockback(1.0F,
-                Mth.sin(attacker.getYRot() * ((float)Math.PI / 180F)),
-                -Mth.cos(attacker.getYRot() * ((float)Math.PI / 180F)));
     }
 }

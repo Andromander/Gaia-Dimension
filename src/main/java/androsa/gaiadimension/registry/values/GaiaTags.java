@@ -32,6 +32,10 @@ public class GaiaTags {
         return BlockTags.create(Identifier.fromNamespaceAndPath("c", name));
     }
 
+    private static BlockItemTagId tagBlockItem(TagKey<Block> blockTag, TagKey<Item> itemTag) {
+        return new BlockItemTagId(blockTag, itemTag);
+    }
+
     private static TagKey<Fluid> tagFluid(String name) {
         return FluidTags.create(Identifier.fromNamespaceAndPath(ID, name));
     }
@@ -254,6 +258,65 @@ public class GaiaTags {
         public static final TagKey<Block> INCORRECT_FOR_TSAVORITE = tagBlock("incorrect_for_tsavorite_tool");
         public static final TagKey<Block> INCORRECT_FOR_LARVIKITE = tagBlock("incorrect_for_larvikite_tool");
         public static final TagKey<Block> INCORRECT_FOR_CHAMPION = tagBlock("incorrect_for_champion_tool");
+    }
+
+    public static class BlockItems {
+        public static final BlockItemTagId MOOKAITE = tagBlockItem(GaiaTags.Blocks.MOOKAITE, GaiaTags.Items.MOOKAITE);
+        public static final BlockItemTagId TILES = tagBlockItem(GaiaTags.Blocks.TILES, GaiaTags.Items.TILES);
+        public static final BlockItemTagId PINK_AGATE_LOGS = tagBlockItem(GaiaTags.Blocks.PINK_AGATE_LOGS, GaiaTags.Items.PINK_AGATE_LOGS);
+        public static final BlockItemTagId BLUE_AGATE_LOGS = tagBlockItem(GaiaTags.Blocks.BLUE_AGATE_LOGS, GaiaTags.Items.BLUE_AGATE_LOGS);
+        public static final BlockItemTagId GREEN_AGATE_LOGS = tagBlockItem(GaiaTags.Blocks.GREEN_AGATE_LOGS, GaiaTags.Items.GREEN_AGATE_LOGS);
+        public static final BlockItemTagId PURPLE_AGATE_LOGS = tagBlockItem(GaiaTags.Blocks.PURPLE_AGATE_LOGS, GaiaTags.Items.PURPLE_AGATE_LOGS);
+        public static final BlockItemTagId FOSSILIZED_LOGS = tagBlockItem(GaiaTags.Blocks.FOSSILIZED_LOGS, GaiaTags.Items.FOSSILIZED_LOGS);
+        public static final BlockItemTagId CORRUPTED_LOGS = tagBlockItem(GaiaTags.Blocks.CORRUPTED_LOGS, GaiaTags.Items.CORRUPTED_LOGS);
+        public static final BlockItemTagId BURNT_LOGS = tagBlockItem(GaiaTags.Blocks.BURNT_LOGS, GaiaTags.Items.BURNT_LOGS);
+        public static final BlockItemTagId BURNING_LOGS = tagBlockItem(GaiaTags.Blocks.BURNING_LOGS, GaiaTags.Items.BURNING_LOGS);
+        public static final BlockItemTagId AURA_LOGS = tagBlockItem(GaiaTags.Blocks.AURA_LOGS, GaiaTags.Items.AURA_LOGS);
+        public static final BlockItemTagId GOLDEN_LOGS = tagBlockItem(GaiaTags.Blocks.GOLDEN_LOGS, GaiaTags.Items.GOLDEN_LOGS);
+        public static final BlockItemTagId GAIA_BRICKS = tagBlockItem(GaiaTags.Blocks.GAIA_BRICKS, GaiaTags.Items.GAIA_BRICKS);
+        public static final BlockItemTagId AMETHYST_BRICKS = tagBlockItem(GaiaTags.Blocks.AMETHYST_BRICKS, GaiaTags.Items.AMETHYST_BRICKS);
+        public static final BlockItemTagId COPAL_BRICKS = tagBlockItem(GaiaTags.Blocks.COPAL_BRICKS, GaiaTags.Items.COPAL_BRICKS);
+        public static final BlockItemTagId JADE_BRICKS = tagBlockItem(GaiaTags.Blocks.JADE_BRICKS, GaiaTags.Items.JADE_BRICKS);
+        public static final BlockItemTagId JET_BRICKS = tagBlockItem(GaiaTags.Blocks.JET_BRICKS, GaiaTags.Items.JET_BRICKS);
+        public static final BlockItemTagId ORES_SUGILITE = tagBlockItem(GaiaTags.Blocks.ORES_SUGILITE, GaiaTags.Items.ORES_SUGILITE);
+        public static final BlockItemTagId ORES_HEMATITE = tagBlockItem(GaiaTags.Blocks.ORES_HEMATITE, GaiaTags.Items.ORES_HEMATITE);
+        public static final BlockItemTagId ORES_CINNABAR = tagBlockItem(GaiaTags.Blocks.ORES_CINNABAR, GaiaTags.Items.ORES_CINNABAR);
+        public static final BlockItemTagId ORES_LABRADORITE = tagBlockItem(GaiaTags.Blocks.ORES_LABRADORITE, GaiaTags.Items.ORES_LABRADORITE);
+        public static final BlockItemTagId ORES_MOONSTONE = tagBlockItem(GaiaTags.Blocks.ORES_MOONSTONE, GaiaTags.Items.ORES_MOONSTONE);
+        public static final BlockItemTagId ORES_RED_OPAL = tagBlockItem(GaiaTags.Blocks.ORES_RED_OPAL, GaiaTags.Items.ORES_RED_OPAL);
+        public static final BlockItemTagId ORES_BLUE_OPAL = tagBlockItem(GaiaTags.Blocks.ORES_BLUE_OPAL, GaiaTags.Items.ORES_BLUE_OPAL);
+        public static final BlockItemTagId ORES_GREEN_OPAL = tagBlockItem(GaiaTags.Blocks.ORES_GREEN_OPAL, GaiaTags.Items.ORES_GREEN_OPAL);
+        public static final BlockItemTagId ORES_WHITE_OPAL = tagBlockItem(GaiaTags.Blocks.ORES_WHITE_OPAL, GaiaTags.Items.ORES_WHITE_OPAL);
+        public static final BlockItemTagId ORES_PYRITE = tagBlockItem(GaiaTags.Blocks.ORES_PYRITE, GaiaTags.Items.ORES_PYRITE);
+        public static final BlockItemTagId ORES_OPALITE = tagBlockItem(GaiaTags.Blocks.ORES_OPALITE, GaiaTags.Items.ORES_OPALITE);
+        public static final BlockItemTagId ORES_CELESTINE = tagBlockItem(GaiaTags.Blocks.ORES_CELESTINE, GaiaTags.Items.ORES_CELESTINE);
+        public static final BlockItemTagId STORAGE_BLOCKS_SCAYNYX = tagBlockItem(GaiaTags.Blocks.STORAGE_BLOCKS_SCAYNYX, GaiaTags.Items.STORAGE_BLOCKS_SCAYNYX);
+        public static final BlockItemTagId STORAGE_BLOCKS_VUSTRYX = tagBlockItem(GaiaTags.Blocks.STORAGE_BLOCKS_VUSTRYX, GaiaTags.Items.STORAGE_BLOCKS_VUSTRYX);
+        public static final BlockItemTagId STORAGE_BLOCKS_SUGILITE = tagBlockItem(GaiaTags.Blocks.STORAGE_BLOCKS_SUGILITE, GaiaTags.Items.STORAGE_BLOCKS_SUGILITE);
+        public static final BlockItemTagId STORAGE_BLOCKS_HEMATITE = tagBlockItem(GaiaTags.Blocks.STORAGE_BLOCKS_HEMATITE, GaiaTags.Items.STORAGE_BLOCKS_HEMATITE);
+        public static final BlockItemTagId STORAGE_BLOCKS_CINNABAR = tagBlockItem(GaiaTags.Blocks.STORAGE_BLOCKS_CINNABAR, GaiaTags.Items.STORAGE_BLOCKS_CINNABAR);
+        public static final BlockItemTagId STORAGE_BLOCKS_LABRADORITE = tagBlockItem(GaiaTags.Blocks.STORAGE_BLOCKS_LABRADORITE, GaiaTags.Items.STORAGE_BLOCKS_LABRADORITE);
+        public static final BlockItemTagId STORAGE_BLOCKS_MOONSTONE = tagBlockItem(GaiaTags.Blocks.STORAGE_BLOCKS_MOONSTONE, GaiaTags.Items.STORAGE_BLOCKS_MOONSTONE);
+        public static final BlockItemTagId STORAGE_BLOCKS_RED_OPAL = tagBlockItem(GaiaTags.Blocks.STORAGE_BLOCKS_RED_OPAL, GaiaTags.Items.STORAGE_BLOCKS_RED_OPAL);
+        public static final BlockItemTagId STORAGE_BLOCKS_BLUE_OPAL = tagBlockItem(GaiaTags.Blocks.STORAGE_BLOCKS_BLUE_OPAL, GaiaTags.Items.STORAGE_BLOCKS_BLUE_OPAL);
+        public static final BlockItemTagId STORAGE_BLOCKS_GREEN_OPAL = tagBlockItem(GaiaTags.Blocks.STORAGE_BLOCKS_GREEN_OPAL, GaiaTags.Items.STORAGE_BLOCKS_GREEN_OPAL);
+        public static final BlockItemTagId STORAGE_BLOCKS_WHITE_OPAL = tagBlockItem(GaiaTags.Blocks.STORAGE_BLOCKS_WHITE_OPAL, GaiaTags.Items.STORAGE_BLOCKS_WHITE_OPAL);
+        public static final BlockItemTagId STORAGE_BLOCKS_PYRITE = tagBlockItem(GaiaTags.Blocks.STORAGE_BLOCKS_PYRITE, GaiaTags.Items.STORAGE_BLOCKS_PYRITE);
+        public static final BlockItemTagId STORAGE_BLOCKS_TEKTITE = tagBlockItem(GaiaTags.Blocks.STORAGE_BLOCKS_TEKTITE, GaiaTags.Items.STORAGE_BLOCKS_TEKTITE);
+        public static final BlockItemTagId STORAGE_BLOCKS_GOLDSTONE = tagBlockItem(GaiaTags.Blocks.STORAGE_BLOCKS_GOLDSTONE, GaiaTags.Items.STORAGE_BLOCKS_GOLDSTONE);
+        public static final BlockItemTagId STORAGE_BLOCKS_AURA_CRYSTAL = tagBlockItem(GaiaTags.Blocks.STORAGE_BLOCKS_AURA_CRYSTAL, GaiaTags.Items.STORAGE_BLOCKS_AURA_CRYSTAL);
+        public static final BlockItemTagId STORAGE_BLOCKS_BISMUTH = tagBlockItem(GaiaTags.Blocks.STORAGE_BLOCKS_BISMUTH, GaiaTags.Items.STORAGE_BLOCKS_BISMUTH);
+        public static final BlockItemTagId STORAGE_BLOCKS_OPALITE = tagBlockItem(GaiaTags.Blocks.STORAGE_BLOCKS_OPALITE, GaiaTags.Items.STORAGE_BLOCKS_OPALITE);
+        public static final BlockItemTagId STORAGE_BLOCKS_STIBNITE = tagBlockItem(GaiaTags.Blocks.STORAGE_BLOCKS_STIBNITE, GaiaTags.Items.STORAGE_BLOCKS_STIBNITE);
+        public static final BlockItemTagId STORAGE_BLOCKS_PROUSTITE = tagBlockItem(GaiaTags.Blocks.STORAGE_BLOCKS_PROUSTITE, GaiaTags.Items.STORAGE_BLOCKS_PROUSTITE);
+        public static final BlockItemTagId STORAGE_BLOCKS_EUCLASE = tagBlockItem(GaiaTags.Blocks.STORAGE_BLOCKS_EUCLASE, GaiaTags.Items.STORAGE_BLOCKS_EUCLASE);
+        public static final BlockItemTagId STORAGE_BLOCKS_ALBITE = tagBlockItem(GaiaTags.Blocks.STORAGE_BLOCKS_ALBITE, GaiaTags.Items.STORAGE_BLOCKS_ALBITE);
+        public static final BlockItemTagId STORAGE_BLOCKS_CARNELIAN = tagBlockItem(GaiaTags.Blocks.STORAGE_BLOCKS_CARNELIAN, GaiaTags.Items.STORAGE_BLOCKS_CARNELIAN);
+        public static final BlockItemTagId STORAGE_BLOCKS_BENITOITE = tagBlockItem(GaiaTags.Blocks.STORAGE_BLOCKS_BENITOITE, GaiaTags.Items.STORAGE_BLOCKS_BENITOITE);
+        public static final BlockItemTagId STORAGE_BLOCKS_DIOPSIDE = tagBlockItem(GaiaTags.Blocks.STORAGE_BLOCKS_DIOPSIDE, GaiaTags.Items.STORAGE_BLOCKS_DIOPSIDE);
+        public static final BlockItemTagId STORAGE_BLOCKS_GOSHENITE = tagBlockItem(GaiaTags.Blocks.STORAGE_BLOCKS_GOSHENITE, GaiaTags.Items.STORAGE_BLOCKS_GOSHENITE);
+        public static final BlockItemTagId STORAGE_BLOCKS_CELESTINE = tagBlockItem(GaiaTags.Blocks.STORAGE_BLOCKS_CELESTINE, GaiaTags.Items.STORAGE_BLOCKS_CELESTINE);
+        public static final BlockItemTagId STORAGE_BLOCKS_MAGNETITE = tagBlockItem(GaiaTags.Blocks.STORAGE_BLOCKS_MAGNETITE, GaiaTags.Items.STORAGE_BLOCKS_MAGNETITE);
     }
 
     public static class Fluids {

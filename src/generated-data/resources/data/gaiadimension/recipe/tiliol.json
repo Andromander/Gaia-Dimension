@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shapeless",
-  "category": "misc",
   "ingredients": [
     "gaiadimension:stickly_cupsir",
     "gaiadimension:thiscus"

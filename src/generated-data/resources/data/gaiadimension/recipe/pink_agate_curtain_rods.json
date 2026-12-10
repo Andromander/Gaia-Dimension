@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "#": "gaiadimension:glitter_rod",
     "/": "gaiadimension:agate_stick"

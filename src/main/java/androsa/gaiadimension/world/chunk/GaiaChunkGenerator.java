@@ -7,7 +7,6 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.SharedConstants;
 import net.minecraft.core.Holder;
-import net.minecraft.core.Registry;
 import net.minecraft.util.Mth;
 import net.minecraft.util.Util;
 import net.minecraft.world.level.ChunkPos;
@@ -27,9 +26,11 @@ import net.minecraft.world.level.levelgen.*;
 import net.minecraft.world.level.levelgen.blending.Blender;
 import net.minecraft.world.level.levelgen.synth.BlendedNoise;
 import org.apache.commons.lang3.mutable.MutableObject;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.OptionalInt;
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Predicate;
 
@@ -80,14 +81,14 @@ public class GaiaChunkGenerator extends NoiseBasedChunkGenerator {
     }
 
     @Override
-    public void buildSurface(ChunkAccess chunk, WorldGenerationContext context, RandomState random, StructureManager structures, BiomeManager biomes, Registry<Biome> registry, Blender blender) {
+    public void buildSurface(ChunkAccess chunk, WorldGenerationContext context, RandomState random, StructureManager structures, BiomeManager biomes, Blender blender, @Nullable Set<Holder<Biome>> possibleBiomes) {
         if (!SharedConstants.debugVoidTerrain(chunk.getPos())) {
             NoiseGeneratorSettings settings = this.settings.value();
             NoiseChunk noisechunk = chunk.getOrCreateNoiseChunk((access) -> this.createNoiseChunk(access, structures, blender, random));
             if (this.surface == null) {
                 this.surface = new GaiaSurfaceSystem(random, this.settings.value().defaultBlock(), this.settings.value().seaLevel(), settings.getRandomSource().newInstance(0L).forkPositional());
             }
-            this.surface.buildSurface(random, biomes, registry, settings.useLegacyRandomSource(), context, chunk, noisechunk, settings.surfaceRule());
+            this.surface.buildSurface(random, biomes, settings.useLegacyRandomSource(), context, chunk, noisechunk, settings.surfaceRule(), possibleBiomes);
         }
     }
 

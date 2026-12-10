@@ -161,7 +161,7 @@ public class ChasmsWorldCarver<T extends CaveCarverConfiguration> extends WorldC
                                 context.topMaterial(biomePos, chunkIn, newmutable, !state.getFluidState().isEmpty()).ifPresent((newstate) -> {
                                     chunkIn.setBlockState(newmutable, newstate);
                                     if (!newstate.getFluidState().isEmpty()) {
-                                        chunkIn.markPosForPostprocessing(newmutable);
+                                        chunkIn.markPosForPostProcessing(newmutable);
                                     }
                                 });
 

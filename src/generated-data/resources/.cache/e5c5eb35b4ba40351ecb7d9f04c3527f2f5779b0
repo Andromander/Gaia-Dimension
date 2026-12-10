@@ -1,9 +1,9 @@
-// 26.1.2	2026-09-18T22:29:54.7168458	Advancements
+// 26.2	2026-12-05T17:57:02.7683462	Advancements
 868829ce026949e46694d4edd07ae7d59cbd4d99 data/gaiadimension/advancement/gaia/all_malachite_gear.json
 a5114d72c8c4ac533ba5bcd651edbfd4fead57ab data/gaiadimension/advancement/gaia/collect_gemstone.json
-585fed28481d2396360786a51b193b818d67d842 data/gaiadimension/advancement/gaia/explore_gaia.json
-8bda2217376d02af90ddc0124d99cefa406ea5ea data/gaiadimension/advancement/gaia/find_malachite_watchtower.json
-e8f5bd007aa1b10a7596240fbb90578f672cf83d data/gaiadimension/advancement/gaia/find_mini_tower.json
+fc14a8902ebd34a5a79d5f78237269354e8cf26a data/gaiadimension/advancement/gaia/explore_gaia.json
+07950349a5521181456900c01be97e867f4c0b13 data/gaiadimension/advancement/gaia/find_malachite_watchtower.json
+d917c519b0b480dc507311a830fb60806eb689e7 data/gaiadimension/advancement/gaia/find_mini_tower.json
 8269b303b44346a74ae2923f55a8ee9cd79a9042 data/gaiadimension/advancement/gaia/get_all_armor.json
 56e7dc9e4842ddce4b9ecd273900a62acf27d351 data/gaiadimension/advancement/gaia/get_all_gemstones.json
 51ea18b967c7885879815795923da473573b6bd2 data/gaiadimension/advancement/gaia/get_all_tools.json
@@ -12,4 +12,4 @@ e8f5bd007aa1b10a7596240fbb90578f672cf83d data/gaiadimension/advancement/gaia/fin
 10ed423e096ead1935f1fddd77f6b1a3ee1e1d97 data/gaiadimension/advancement/gaia/mine_all_gemstones.json
 3fad7d2e30185c421e2cecb88ea4a0f7f06c3d64 data/gaiadimension/advancement/gaia/restructure_gemstone.json
 49cd51858bff6c65dcbbee26e21759f5d7169b0b data/gaiadimension/advancement/gaia/root.json
-dbb45627aef7b84394b5b82baf2b950c8e97172e data/gaiadimension/advancement/gaia/slay_malachite_guard.json
+e9ab1a37bc6bd4e20deb70a73a7e583b9228827d data/gaiadimension/advancement/gaia/slay_malachite_guard.json

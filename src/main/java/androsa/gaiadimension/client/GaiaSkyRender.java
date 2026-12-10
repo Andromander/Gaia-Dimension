@@ -1,5 +1,6 @@
 package androsa.gaiadimension.client;
 
+import com.mojang.blaze3d.PrimitiveTopology;
 import com.mojang.blaze3d.buffers.GpuBuffer;
 import com.mojang.blaze3d.buffers.GpuBufferSlice;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
@@ -17,8 +18,8 @@ import net.minecraft.util.RandomSource;
 import org.joml.*;
 
 import java.lang.Math;
+import java.util.Optional;
 import java.util.OptionalDouble;
-import java.util.OptionalInt;
 
 /**
  * Custom sky render for Gaia:
@@ -33,8 +34,8 @@ import java.util.OptionalInt;
 public class GaiaSkyRender {
 
     private final GpuBuffer starVBO;
-    private final RenderSystem.AutoStorageIndexBuffer quadIndices = RenderSystem.getSequentialBuffer(VertexFormat.Mode.QUADS);
-    private final RenderSystem.AutoStorageIndexBuffer starIndices = RenderSystem.getSequentialBuffer(VertexFormat.Mode.QUADS);
+    private final RenderSystem.AutoStorageIndexBuffer quadIndices = RenderSystem.getSequentialBuffer(PrimitiveTopology.QUADS);
+    private final RenderSystem.AutoStorageIndexBuffer starIndices = RenderSystem.getSequentialBuffer(PrimitiveTopology.QUADS);
     private int starIndexCount;
 
     public GaiaSkyRender() {
@@ -63,21 +64,21 @@ public class GaiaSkyRender {
         matrixStack.translate(0.0F, 100.0F, 0.0F);
         matrixStack.scale(30.0F, 1.0F, 30.0F);
         GpuBufferSlice sSlice = RenderSystem.getDynamicUniforms()
-                .writeTransform(matrixStack, new Vector4f(1.0F, 1.0F, 1.0F, skyState.rainBrightness), new Vector3f(), new Matrix4f());
-        GpuTextureView sct = Minecraft.getInstance().getMainRenderTarget().getColorTextureView();
-        GpuTextureView sdt = Minecraft.getInstance().getMainRenderTarget().getDepthTextureView();
+                .writeTransform(new Matrix4f(matrixStack), new Vector4f(1.0F, 1.0F, 1.0F, skyState.rainBrightness));
+        GpuTextureView sct = minecraft.gameRenderer.mainRenderTarget().getColorTextureView();
+        GpuTextureView sdt = minecraft.gameRenderer.mainRenderTarget().getDepthTextureView();
         GpuBuffer buffer = this.quadIndices.getBuffer(6);
 
         try (RenderPass pass = RenderSystem.getDevice()
                 .createCommandEncoder()
-                .createRenderPass(() -> "Sun", sct, OptionalInt.empty(), sdt, OptionalDouble.empty())) {
+                .createRenderPass(() -> "Sun", sct, Optional.empty(), sdt, OptionalDouble.empty())) {
             pass.setPipeline(RenderPipelines.CELESTIAL);
             RenderSystem.bindDefaultUniforms(pass);
             pass.setUniform("DynamicTransforms", sSlice);
             pass.bindTexture("Sampler0", skyRenderer.celestialsAtlas.getTextureView(), skyRenderer.celestialsAtlas.getSampler());
-            pass.setVertexBuffer(0, skyRenderer.sunBuffer);
+            pass.setVertexBuffer(0, skyRenderer.sunBuffer.slice());
             pass.setIndexBuffer(buffer, this.quadIndices.type());
-            pass.drawIndexed(0, 0, 6, 1);
+            pass.drawIndexed(6, 1, 0, 0, 0);
         }
 
         matrixStack.popMatrix();
@@ -89,21 +90,21 @@ public class GaiaSkyRender {
             matrixstack.pushMatrix();
             matrixstack.mul(stack.last().pose());
             RenderPipeline pipeline = RenderPipelines.STARS;
-            GpuTextureView tct = Minecraft.getInstance().getMainRenderTarget().getColorTextureView();
-            GpuTextureView tdt = Minecraft.getInstance().getMainRenderTarget().getDepthTextureView();
+            GpuTextureView tct = minecraft.gameRenderer.mainRenderTarget().getColorTextureView();
+            GpuTextureView tdt = minecraft.gameRenderer.mainRenderTarget().getDepthTextureView();
             GpuBuffer indices = this.starIndices.getBuffer(this.starIndexCount);
             GpuBufferSlice starslice = RenderSystem.getDynamicUniforms()
-                    .writeTransform(matrixstack, new Vector4f(star, star, star, star), new Vector3f(), new Matrix4f());
+                    .writeTransform(new Matrix4f(matrixstack), new Vector4f(star, star, star, star));
 
             try (RenderPass pass = RenderSystem.getDevice()
                     .createCommandEncoder()
-                    .createRenderPass(() -> "Stars", tct, OptionalInt.empty(), tdt, OptionalDouble.empty())) {
+                    .createRenderPass(() -> "Stars", tct, Optional.empty(), tdt, OptionalDouble.empty())) {
                 pass.setPipeline(pipeline);
                 RenderSystem.bindDefaultUniforms(pass);
                 pass.setUniform("DynamicTransforms", starslice);
-                pass.setVertexBuffer(0, this.starVBO);
+                pass.setVertexBuffer(0, this.starVBO.slice());
                 pass.setIndexBuffer(indices, this.starIndices.type());
-                pass.drawIndexed(0, 0, this.starIndexCount, 1);
+                pass.drawIndexed(this.starIndexCount, 1, 0, 0, 0);
             }
 
             matrixstack.popMatrix();
@@ -129,7 +130,7 @@ public class GaiaSkyRender {
 
         //renderStars
         try (ByteBufferBuilder bytebuilder = new ByteBufferBuilder(DefaultVertexFormat.POSITION.getVertexSize() * 1500 * 4)) {
-            BufferBuilder bufferbuilder = new BufferBuilder(bytebuilder, VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION);
+            BufferBuilder bufferbuilder = new BufferBuilder(bytebuilder, PrimitiveTopology.QUADS, DefaultVertexFormat.POSITION);
 
             for(int i = 0; i < 1500; ++i) {
                 float x = random.nextFloat() * 2.0F - 1.0F;

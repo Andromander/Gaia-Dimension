@@ -3,105 +3,111 @@ package androsa.gaiadimension.data;
 import androsa.gaiadimension.registry.registration.ModBlocks;
 import androsa.gaiadimension.registry.values.GaiaTags;
 import com.google.common.collect.ImmutableList;
-import net.minecraft.data.tags.TagAppender;
-import net.minecraft.tags.BlockTags;
-import net.minecraft.tags.ItemTags;
-import net.minecraft.tags.TagKey;
-import net.minecraft.world.item.Item;
+import net.minecraft.data.tags.BlockItemTagsProvider;
+import net.minecraft.references.BlockItemId;
+import net.minecraft.tags.*;
 import net.minecraft.world.level.block.Block;
+import net.neoforged.neoforge.registries.DeferredBlock;
 import org.apache.commons.compress.utils.Lists;
 
 import java.util.List;
-import java.util.function.Supplier;
+import java.util.function.Function;
 
-public abstract class GaiaBlockItemTags {
-    public void run() {
-        tag(BlockTags.LEAVES, ItemTags.LEAVES).add(array(GaiaBlockTags.LEAVES));
-        tag(BlockTags.LOGS, ItemTags.LOGS)
-                .addTag(GaiaTags.Blocks.PINK_AGATE_LOGS)
-                .addTag(GaiaTags.Blocks.BLUE_AGATE_LOGS)
-                .addTag(GaiaTags.Blocks.GREEN_AGATE_LOGS)
-                .addTag(GaiaTags.Blocks.PURPLE_AGATE_LOGS)
-                .addTag(GaiaTags.Blocks.FOSSILIZED_LOGS)
-                .addTag(GaiaTags.Blocks.CORRUPTED_LOGS)
-                .addTag(GaiaTags.Blocks.BURNT_LOGS)
-                .addTag(GaiaTags.Blocks.BURNING_LOGS)
-                .addTag(GaiaTags.Blocks.AURA_LOGS)
-                .addTag(GaiaTags.Blocks.GOLDEN_LOGS);
-        tag(BlockTags.SAPLINGS, ItemTags.SAPLINGS).add(array(GaiaBlockTags.SAPLINGS));
-        tag(BlockTags.SLABS, ItemTags.SLABS).add(array(GaiaBlockTags.SLABS));
-        tag(BlockTags.STAIRS, ItemTags.STAIRS).add(array(GaiaBlockTags.STAIRS));
-
-        tag(GaiaTags.Blocks.MOOKAITE, GaiaTags.Items.MOOKAITE)
-                .add(ModBlocks.scarlet_mookaite.get(), ModBlocks.auburn_mookaite.get(), ModBlocks.gold_mookaite.get(), ModBlocks.mauve_mookaite.get(), ModBlocks.beige_mookaite.get(), ModBlocks.ivory_mookaite.get());
-        tag(GaiaTags.Blocks.TILES, GaiaTags.Items.TILES).add(array(GaiaBlockTags.TILES));
-        tag(GaiaTags.Blocks.PINK_AGATE_LOGS, GaiaTags.Items.PINK_AGATE_LOGS).add(array(GaiaBlockTags.PINK_AGATE_LOGS));
-        tag(GaiaTags.Blocks.BLUE_AGATE_LOGS, GaiaTags.Items.BLUE_AGATE_LOGS).add(array(GaiaBlockTags.BLUE_AGATE_LOGS));
-        tag(GaiaTags.Blocks.GREEN_AGATE_LOGS, GaiaTags.Items.GREEN_AGATE_LOGS).add(array(GaiaBlockTags.GREEN_AGATE_LOGS));
-        tag(GaiaTags.Blocks.PURPLE_AGATE_LOGS, GaiaTags.Items.PURPLE_AGATE_LOGS).add(array(GaiaBlockTags.PURPLE_AGATE_LOGS));
-        tag(GaiaTags.Blocks.FOSSILIZED_LOGS, GaiaTags.Items.FOSSILIZED_LOGS).add(array(GaiaBlockTags.FOSSILIZED_LOGS));
-        tag(GaiaTags.Blocks.CORRUPTED_LOGS, GaiaTags.Items.CORRUPTED_LOGS).add(array(GaiaBlockTags.CORRUPTED_LOGS));
-        tag(GaiaTags.Blocks.BURNT_LOGS, GaiaTags.Items.BURNT_LOGS).add(array(GaiaBlockTags.BURNT_LOGS));
-        tag(GaiaTags.Blocks.BURNING_LOGS, GaiaTags.Items.BURNING_LOGS).add(array(GaiaBlockTags.BURNING_LOGS));
-        tag(GaiaTags.Blocks.AURA_LOGS, GaiaTags.Items.AURA_LOGS).add(array(GaiaBlockTags.AURA_LOGS));
-        tag(GaiaTags.Blocks.GOLDEN_LOGS, GaiaTags.Items.GOLDEN_LOGS).add(array(GaiaBlockTags.GOLDEN_LOGS));
-        tag(GaiaTags.Blocks.GAIA_BRICKS, GaiaTags.Items.GAIA_BRICKS).add(array(GaiaBlockTags.GAIA_BRICKS));
-        tag(GaiaTags.Blocks.AMETHYST_BRICKS, GaiaTags.Items.AMETHYST_BRICKS).add(array(GaiaBlockTags.AMETHYST_BRICKS));
-        tag(GaiaTags.Blocks.COPAL_BRICKS, GaiaTags.Items.COPAL_BRICKS).add(array(GaiaBlockTags.COPAL_BRICKS));
-        tag(GaiaTags.Blocks.JADE_BRICKS, GaiaTags.Items.JADE_BRICKS).add(array(GaiaBlockTags.JADE_BRICKS));
-        tag(GaiaTags.Blocks.JET_BRICKS, GaiaTags.Items.JET_BRICKS).add(array(GaiaBlockTags.JET_BRICKS));
-
-        tag(GaiaTags.Blocks.ORES_SUGILITE, GaiaTags.Items.ORES_SUGILITE).add(ModBlocks.sugilite_ore.get());
-        tag(GaiaTags.Blocks.ORES_HEMATITE, GaiaTags.Items.ORES_HEMATITE).add(ModBlocks.hematite_ore.get());
-        tag(GaiaTags.Blocks.ORES_CINNABAR, GaiaTags.Items.ORES_CINNABAR).add(ModBlocks.cinnabar_ore.get());
-        tag(GaiaTags.Blocks.ORES_LABRADORITE, GaiaTags.Items.ORES_LABRADORITE).add(ModBlocks.labradorite_ore.get());
-        tag(GaiaTags.Blocks.ORES_MOONSTONE, GaiaTags.Items.ORES_MOONSTONE).add(ModBlocks.moonstone_ore.get());
-        tag(GaiaTags.Blocks.ORES_RED_OPAL, GaiaTags.Items.ORES_RED_OPAL).add(ModBlocks.red_opal_ore.get());
-        tag(GaiaTags.Blocks.ORES_BLUE_OPAL, GaiaTags.Items.ORES_BLUE_OPAL).add(ModBlocks.blue_opal_ore.get());
-        tag(GaiaTags.Blocks.ORES_GREEN_OPAL, GaiaTags.Items.ORES_GREEN_OPAL).add(ModBlocks.green_opal_ore.get());
-        tag(GaiaTags.Blocks.ORES_WHITE_OPAL, GaiaTags.Items.ORES_WHITE_OPAL).add(ModBlocks.white_opal_ore.get());
-        tag(GaiaTags.Blocks.ORES_PYRITE, GaiaTags.Items.ORES_PYRITE).add(ModBlocks.pyrite_ore.get());
-        tag(GaiaTags.Blocks.ORES_OPALITE, GaiaTags.Items.ORES_OPALITE)
-                .add(ModBlocks.scarlet_opalite_ore.get(), ModBlocks.auburn_opalite_ore.get(), ModBlocks.gold_opalite_ore.get(), ModBlocks.mauve_opalite_ore.get(), ModBlocks.beige_opalite_ore.get(), ModBlocks.ivory_opalite_ore.get());
-        tag(GaiaTags.Blocks.ORES_CELESTINE, GaiaTags.Items.ORES_CELESTINE).add(ModBlocks.celestine_ore.get());
-        tag(GaiaTags.Blocks.STORAGE_BLOCKS_SCAYNYX, GaiaTags.Items.STORAGE_BLOCKS_SCAYNYX).add(ModBlocks.scaynyx_block.get());
-        tag(GaiaTags.Blocks.STORAGE_BLOCKS_VUSTRYX, GaiaTags.Items.STORAGE_BLOCKS_VUSTRYX).add(ModBlocks.vustryx_block.get());
-        tag(GaiaTags.Blocks.STORAGE_BLOCKS_SUGILITE, GaiaTags.Items.STORAGE_BLOCKS_SUGILITE).add(ModBlocks.sugilite_block.get());
-        tag(GaiaTags.Blocks.STORAGE_BLOCKS_HEMATITE, GaiaTags.Items.STORAGE_BLOCKS_HEMATITE).add(ModBlocks.hematite_block.get());
-        tag(GaiaTags.Blocks.STORAGE_BLOCKS_CINNABAR, GaiaTags.Items.STORAGE_BLOCKS_CINNABAR).add(ModBlocks.cinnabar_block.get());
-        tag(GaiaTags.Blocks.STORAGE_BLOCKS_LABRADORITE, GaiaTags.Items.STORAGE_BLOCKS_LABRADORITE).add(ModBlocks.labradorite_block.get());
-        tag(GaiaTags.Blocks.STORAGE_BLOCKS_MOONSTONE, GaiaTags.Items.STORAGE_BLOCKS_MOONSTONE).add(ModBlocks.moonstone_block.get());
-        tag(GaiaTags.Blocks.STORAGE_BLOCKS_RED_OPAL, GaiaTags.Items.STORAGE_BLOCKS_RED_OPAL).add(ModBlocks.red_opal_block.get());
-        tag(GaiaTags.Blocks.STORAGE_BLOCKS_BLUE_OPAL, GaiaTags.Items.STORAGE_BLOCKS_BLUE_OPAL).add(ModBlocks.blue_opal_block.get());
-        tag(GaiaTags.Blocks.STORAGE_BLOCKS_GREEN_OPAL, GaiaTags.Items.STORAGE_BLOCKS_GREEN_OPAL).add(ModBlocks.green_opal_block.get());
-        tag(GaiaTags.Blocks.STORAGE_BLOCKS_WHITE_OPAL, GaiaTags.Items.STORAGE_BLOCKS_WHITE_OPAL).add(ModBlocks.white_opal_block.get());
-        tag(GaiaTags.Blocks.STORAGE_BLOCKS_PYRITE, GaiaTags.Items.STORAGE_BLOCKS_PYRITE).add(ModBlocks.pyrite_block.get());
-        tag(GaiaTags.Blocks.STORAGE_BLOCKS_TEKTITE, GaiaTags.Items.STORAGE_BLOCKS_TEKTITE).add(ModBlocks.tektite_block.get());
-        tag(GaiaTags.Blocks.STORAGE_BLOCKS_GOLDSTONE, GaiaTags.Items.STORAGE_BLOCKS_GOLDSTONE).add(ModBlocks.goldstone_block.get());
-        tag(GaiaTags.Blocks.STORAGE_BLOCKS_AURA_CRYSTAL, GaiaTags.Items.STORAGE_BLOCKS_AURA_CRYSTAL).add(ModBlocks.aura_block.get());
-        tag(GaiaTags.Blocks.STORAGE_BLOCKS_BISMUTH, GaiaTags.Items.STORAGE_BLOCKS_BISMUTH).add(ModBlocks.bismuth_block.get());
-        tag(GaiaTags.Blocks.STORAGE_BLOCKS_OPALITE, GaiaTags.Items.STORAGE_BLOCKS_OPALITE).add(ModBlocks.opalite_block.get());
-        tag(GaiaTags.Blocks.STORAGE_BLOCKS_STIBNITE, GaiaTags.Items.STORAGE_BLOCKS_STIBNITE).add(ModBlocks.stibnite_block.get());
-        tag(GaiaTags.Blocks.STORAGE_BLOCKS_PROUSTITE, GaiaTags.Items.STORAGE_BLOCKS_PROUSTITE).add(ModBlocks.proustite_block.get());
-        tag(GaiaTags.Blocks.STORAGE_BLOCKS_EUCLASE, GaiaTags.Items.STORAGE_BLOCKS_EUCLASE).add(ModBlocks.euclase_block.get());
-        tag(GaiaTags.Blocks.STORAGE_BLOCKS_ALBITE, GaiaTags.Items.STORAGE_BLOCKS_ALBITE).add(ModBlocks.albite_block.get());
-        tag(GaiaTags.Blocks.STORAGE_BLOCKS_CARNELIAN, GaiaTags.Items.STORAGE_BLOCKS_CARNELIAN).add(ModBlocks.carnelian_block.get());
-        tag(GaiaTags.Blocks.STORAGE_BLOCKS_BENITOITE, GaiaTags.Items.STORAGE_BLOCKS_BENITOITE).add(ModBlocks.benitoite_block.get());
-        tag(GaiaTags.Blocks.STORAGE_BLOCKS_DIOPSIDE, GaiaTags.Items.STORAGE_BLOCKS_DIOPSIDE).add(ModBlocks.diopside_block.get());
-        tag(GaiaTags.Blocks.STORAGE_BLOCKS_GOSHENITE, GaiaTags.Items.STORAGE_BLOCKS_GOSHENITE).add(ModBlocks.goshenite_block.get());
-        tag(GaiaTags.Blocks.STORAGE_BLOCKS_CELESTINE, GaiaTags.Items.STORAGE_BLOCKS_CELESTINE).add(ModBlocks.celestine_block.get());
-        tag(GaiaTags.Blocks.STORAGE_BLOCKS_MAGNETITE, GaiaTags.Items.STORAGE_BLOCKS_MAGNETITE).add(ModBlocks.magnetite_block.get());
+public class GaiaBlockItemTags extends BlockItemTagsProvider {
+    public GaiaBlockItemTags(Function<BlockItemTagId, BlockItemTagsProvider.CombinedAppender> tagSupplier) {
+        super(tagSupplier);
     }
 
-    protected abstract TagAppender<Block, Block> tag(TagKey<Block> blocktag, TagKey<Item> itemtag);
+    public void run() {
+        tag(BlockItemTags.LEAVES).add(array(GaiaBlockTags.LEAVES));
+        tag(BlockItemTags.LOGS)
+                .addTag(GaiaTags.BlockItems.PINK_AGATE_LOGS)
+                .addTag(GaiaTags.BlockItems.BLUE_AGATE_LOGS)
+                .addTag(GaiaTags.BlockItems.GREEN_AGATE_LOGS)
+                .addTag(GaiaTags.BlockItems.PURPLE_AGATE_LOGS)
+                .addTag(GaiaTags.BlockItems.FOSSILIZED_LOGS)
+                .addTag(GaiaTags.BlockItems.CORRUPTED_LOGS)
+                .addTag(GaiaTags.BlockItems.BURNT_LOGS)
+                .addTag(GaiaTags.BlockItems.BURNING_LOGS)
+                .addTag(GaiaTags.BlockItems.AURA_LOGS)
+                .addTag(GaiaTags.BlockItems.GOLDEN_LOGS);
+        tag(BlockItemTags.SAPLINGS).add(array(GaiaBlockTags.SAPLINGS));
+        tag(BlockItemTags.SLABS).add(array(GaiaBlockTags.SLABS));
+        tag(BlockItemTags.STAIRS).add(array(GaiaBlockTags.STAIRS));
 
-    private Block[] array(ImmutableList<Supplier<? extends Block>> list) {
-        List<Block> blocks = Lists.newArrayList();
+        tag(GaiaTags.BlockItems.MOOKAITE)
+                .add(array(ImmutableList.of(ModBlocks.scarlet_mookaite, ModBlocks.auburn_mookaite, ModBlocks.gold_mookaite, ModBlocks.mauve_mookaite, ModBlocks.beige_mookaite, ModBlocks.ivory_mookaite)));
+        tag(GaiaTags.BlockItems.TILES).add(array(GaiaBlockTags.TILES));
+        tag(GaiaTags.BlockItems.PINK_AGATE_LOGS).add(array(GaiaBlockTags.PINK_AGATE_LOGS));
+        tag(GaiaTags.BlockItems.BLUE_AGATE_LOGS).add(array(GaiaBlockTags.BLUE_AGATE_LOGS));
+        tag(GaiaTags.BlockItems.GREEN_AGATE_LOGS).add(array(GaiaBlockTags.GREEN_AGATE_LOGS));
+        tag(GaiaTags.BlockItems.PURPLE_AGATE_LOGS).add(array(GaiaBlockTags.PURPLE_AGATE_LOGS));
+        tag(GaiaTags.BlockItems.FOSSILIZED_LOGS).add(array(GaiaBlockTags.FOSSILIZED_LOGS));
+        tag(GaiaTags.BlockItems.CORRUPTED_LOGS).add(array(GaiaBlockTags.CORRUPTED_LOGS));
+        tag(GaiaTags.BlockItems.BURNT_LOGS).add(array(GaiaBlockTags.BURNT_LOGS));
+        tag(GaiaTags.BlockItems.BURNING_LOGS).add(array(GaiaBlockTags.BURNING_LOGS));
+        tag(GaiaTags.BlockItems.AURA_LOGS).add(array(GaiaBlockTags.AURA_LOGS));
+        tag(GaiaTags.BlockItems.GOLDEN_LOGS).add(array(GaiaBlockTags.GOLDEN_LOGS));
+        tag(GaiaTags.BlockItems.GAIA_BRICKS).add(array(GaiaBlockTags.GAIA_BRICKS));
+        tag(GaiaTags.BlockItems.AMETHYST_BRICKS).add(array(GaiaBlockTags.AMETHYST_BRICKS));
+        tag(GaiaTags.BlockItems.COPAL_BRICKS).add(array(GaiaBlockTags.COPAL_BRICKS));
+        tag(GaiaTags.BlockItems.JADE_BRICKS).add(array(GaiaBlockTags.JADE_BRICKS));
+        tag(GaiaTags.BlockItems.JET_BRICKS).add(array(GaiaBlockTags.JET_BRICKS));
 
-        for (Supplier<? extends Block> block : list) {
-            blocks.add(block.get());
+        tag(GaiaTags.BlockItems.ORES_SUGILITE).add(convertId(ModBlocks.sugilite_ore));
+        tag(GaiaTags.BlockItems.ORES_HEMATITE).add(convertId(ModBlocks.hematite_ore));
+        tag(GaiaTags.BlockItems.ORES_CINNABAR).add(convertId(ModBlocks.cinnabar_ore));
+        tag(GaiaTags.BlockItems.ORES_LABRADORITE).add(convertId(ModBlocks.labradorite_ore));
+        tag(GaiaTags.BlockItems.ORES_MOONSTONE).add(convertId(ModBlocks.moonstone_ore));
+        tag(GaiaTags.BlockItems.ORES_RED_OPAL).add(convertId(ModBlocks.red_opal_ore));
+        tag(GaiaTags.BlockItems.ORES_BLUE_OPAL).add(convertId(ModBlocks.blue_opal_ore));
+        tag(GaiaTags.BlockItems.ORES_GREEN_OPAL).add(convertId(ModBlocks.green_opal_ore));
+        tag(GaiaTags.BlockItems.ORES_WHITE_OPAL).add(convertId(ModBlocks.white_opal_ore));
+        tag(GaiaTags.BlockItems.ORES_PYRITE).add(convertId(ModBlocks.pyrite_ore));
+        tag(GaiaTags.BlockItems.ORES_OPALITE)
+                .add(array(ImmutableList.of(ModBlocks.scarlet_opalite_ore, ModBlocks.auburn_opalite_ore, ModBlocks.gold_opalite_ore, ModBlocks.mauve_opalite_ore, ModBlocks.beige_opalite_ore, ModBlocks.ivory_opalite_ore)));
+        tag(GaiaTags.BlockItems.ORES_CELESTINE).add(convertId(ModBlocks.celestine_ore));
+
+        tag(GaiaTags.BlockItems.STORAGE_BLOCKS_SCAYNYX).add(convertId(ModBlocks.scaynyx_block));
+        tag(GaiaTags.BlockItems.STORAGE_BLOCKS_VUSTRYX).add(convertId(ModBlocks.vustryx_block));
+        tag(GaiaTags.BlockItems.STORAGE_BLOCKS_SUGILITE).add(convertId(ModBlocks.sugilite_block));
+        tag(GaiaTags.BlockItems.STORAGE_BLOCKS_HEMATITE).add(convertId(ModBlocks.hematite_block));
+        tag(GaiaTags.BlockItems.STORAGE_BLOCKS_CINNABAR).add(convertId(ModBlocks.cinnabar_block));
+        tag(GaiaTags.BlockItems.STORAGE_BLOCKS_LABRADORITE).add(convertId(ModBlocks.labradorite_block));
+        tag(GaiaTags.BlockItems.STORAGE_BLOCKS_MOONSTONE).add(convertId(ModBlocks.moonstone_block));
+        tag(GaiaTags.BlockItems.STORAGE_BLOCKS_RED_OPAL).add(convertId(ModBlocks.red_opal_block));
+        tag(GaiaTags.BlockItems.STORAGE_BLOCKS_BLUE_OPAL).add(convertId(ModBlocks.blue_opal_block));
+        tag(GaiaTags.BlockItems.STORAGE_BLOCKS_GREEN_OPAL).add(convertId(ModBlocks.green_opal_block));
+        tag(GaiaTags.BlockItems.STORAGE_BLOCKS_WHITE_OPAL).add(convertId(ModBlocks.white_opal_block));
+        tag(GaiaTags.BlockItems.STORAGE_BLOCKS_PYRITE).add(convertId(ModBlocks.pyrite_block));
+        tag(GaiaTags.BlockItems.STORAGE_BLOCKS_TEKTITE).add(convertId(ModBlocks.tektite_block));
+        tag(GaiaTags.BlockItems.STORAGE_BLOCKS_GOLDSTONE).add(convertId(ModBlocks.goldstone_block));
+        tag(GaiaTags.BlockItems.STORAGE_BLOCKS_AURA_CRYSTAL).add(convertId(ModBlocks.aura_block));
+        tag(GaiaTags.BlockItems.STORAGE_BLOCKS_BISMUTH).add(convertId(ModBlocks.bismuth_block));
+        tag(GaiaTags.BlockItems.STORAGE_BLOCKS_OPALITE).add(convertId(ModBlocks.opalite_block));
+        tag(GaiaTags.BlockItems.STORAGE_BLOCKS_STIBNITE).add(convertId(ModBlocks.stibnite_block));
+        tag(GaiaTags.BlockItems.STORAGE_BLOCKS_PROUSTITE).add(convertId(ModBlocks.proustite_block));
+        tag(GaiaTags.BlockItems.STORAGE_BLOCKS_EUCLASE).add(convertId(ModBlocks.euclase_block));
+        tag(GaiaTags.BlockItems.STORAGE_BLOCKS_ALBITE).add(convertId(ModBlocks.albite_block));
+        tag(GaiaTags.BlockItems.STORAGE_BLOCKS_CARNELIAN).add(convertId(ModBlocks.carnelian_block));
+        tag(GaiaTags.BlockItems.STORAGE_BLOCKS_BENITOITE).add(convertId(ModBlocks.benitoite_block));
+        tag(GaiaTags.BlockItems.STORAGE_BLOCKS_DIOPSIDE).add(convertId(ModBlocks.diopside_block));
+        tag(GaiaTags.BlockItems.STORAGE_BLOCKS_GOSHENITE).add(convertId(ModBlocks.goshenite_block));
+        tag(GaiaTags.BlockItems.STORAGE_BLOCKS_CELESTINE).add(convertId(ModBlocks.celestine_block));
+        tag(GaiaTags.BlockItems.STORAGE_BLOCKS_MAGNETITE).add(convertId(ModBlocks.magnetite_block));
+    }
+
+    private BlockItemId convertId(DeferredBlock<? extends Block> blockIn) {
+        return BlockItemId.create(blockIn.getId(), blockIn.getId());
+    }
+
+    private BlockItemId[] array(List<DeferredBlock<? extends Block>> arrayIn) {
+        List<BlockItemId> arrayOut = Lists.newArrayList();
+
+        for (DeferredBlock<? extends Block> block : arrayIn) {
+            arrayOut.add(BlockItemId.create(block.getId(), block.getId()));
         }
 
-        return blocks.toArray(new Block[0]);
+        return arrayOut.toArray(arrayOut.toArray(new BlockItemId[0]));
     }
 }

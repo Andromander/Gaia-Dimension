@@ -9,7 +9,7 @@ import androsa.gaiadimension.registry.registration.ModEntities;
 import androsa.gaiadimension.registry.registration.ModItems;
 import androsa.gaiadimension.registry.values.GaiaBuiltinTables;
 import androsa.gaiadimension.registry.values.GaiaChestTables;
-import net.minecraft.advancements.criterion.EntityPredicate;
+import net.minecraft.advancements.predicates.entity.EntityPredicate;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.WritableRegistry;
 import net.minecraft.data.PackOutput;
@@ -546,7 +546,7 @@ public class GaiaLootTables extends LootTableProvider {
                                         LootItemEntityPropertyCondition.hasProperties(
                                                 LootContext.EntityTarget.THIS,
                                                 EntityPredicate.Builder.entity()
-                                                        .subPredicate(SapperPredicate.isVariant(entry.getKey()))
+                                                        .put(SapperPredicate.CODEC, SapperPredicate.isVariant(entry.getKey()))
                                         )
                                 )
                 );

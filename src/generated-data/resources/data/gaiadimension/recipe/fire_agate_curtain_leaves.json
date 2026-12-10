@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "#": "gaiadimension:fire_agate_leaves",
     "/": "gaiadimension:agate_stick"

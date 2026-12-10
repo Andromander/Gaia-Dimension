@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "#": "gaiadimension:fossilized_tiles",
     "/": "gaiadimension:agate_stick"

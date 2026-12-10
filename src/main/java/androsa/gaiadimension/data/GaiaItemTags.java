@@ -7,20 +7,17 @@ import androsa.gaiadimension.registry.registration.ModItems;
 import androsa.gaiadimension.registry.values.GaiaTags;
 import com.google.common.collect.ImmutableList;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
-import net.minecraft.data.tags.TagAppender;
+import net.minecraft.data.tags.BlockItemTagsProvider;
 import net.minecraft.tags.*;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.registries.DeferredItem;
 
-import java.util.Objects;
 import java.util.concurrent.CompletableFuture;
-import java.util.function.Supplier;
 
 public class GaiaItemTags extends GaiaItemTagsProvider {
-    ImmutableList<Supplier<Item>> BEACON_PAYMENTS = ImmutableList.of(
+    ImmutableList<DeferredItem<Item>> BEACON_PAYMENTS = ImmutableList.of(
             ModItems.sugilite, ModItems.hematite, ModItems.cinnabar, ModItems.labradorite, ModItems.moonstone, ModItems.red_opal, ModItems.blue_opal, ModItems.green_opal,
             ModItems.white_opal, ModItems.stibnite, ModItems.proustite, ModItems.euclase, ModItems.albite, ModItems.carnelian, ModItems.benitoite, ModItems.diopside,
             ModItems.goshenite, ModItems.pyrite, ModItems.tektite, ModItems.goldstone, ModItems.aura_cluster, ModItems.bismuth_crystal, ModItems.opalite, ModItems.celestine, ModItems.magnetite
@@ -51,49 +48,44 @@ public class GaiaItemTags extends GaiaItemTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
-        (new GaiaBlockItemTags() {
-            @Override
-            protected TagAppender<Block, Block> tag(TagKey<Block> blocktag, TagKey<Item> itemtag) {
-                return new BlockToItemTag(GaiaItemTags.this.tag(itemtag));
-            }
-        }).run();
+        new GaiaBlockItemTags(tagId -> BlockItemTagsProvider.wrapForItems(this.tag(tagId.item()))).run();
 
-        tag(ItemTags.ARROWS).add(ModItems.agate_arrow.get());
+        tag(ItemTags.ARROWS).add(ModItems.agate_arrow);
         addTag(ItemTags.BEACON_PAYMENT_ITEMS, BEACON_PAYMENTS);
         addTag(GaiaTags.Items.GEM_POUCH_ITEMS, BEACON_PAYMENTS);
-        tag(GaiaTags.Items.CRUDE_STORAGE_BLACKLIST).addTag(ItemTags.SHULKER_BOXES).add(ModBlocks.crude_storage_crate.get().asItem(), ModBlocks.mega_storage_crate.get().asItem());
-        tag(GaiaTags.Items.MEGA_STORAGE_BLACKLIST).addTag(ItemTags.SHULKER_BOXES).add(ModBlocks.mega_storage_crate.get().asItem());
+        tag(GaiaTags.Items.CRUDE_STORAGE_BLACKLIST).addTag(ItemTags.SHULKER_BOXES).add(block(ModBlocks.crude_storage_crate), block(ModBlocks.mega_storage_crate));
+        tag(GaiaTags.Items.MEGA_STORAGE_BLACKLIST).addTag(ItemTags.SHULKER_BOXES).add(block(ModBlocks.mega_storage_crate));
 
-        tag(GaiaTags.Items.DUSTS_FINE).add(ModItems.fine_dust.get());
-        tag(GaiaTags.Items.DUSTS_GOLDSTONE).add(ModItems.goldstone_dust.get());
-        tag(GaiaTags.Items.DUSTS_HOT).add(ModItems.hot_dust.get());
-        tag(GaiaTags.Items.INGOTS_SCAYNYX).add(ModItems.scaynyx_ingot.get());
-        tag(GaiaTags.Items.RODS_AGATE).add(ModItems.agate_stick.get());
-        tag(GaiaTags.Items.GEMS_SUGILITE).add(ModItems.sugilite.get());
-        tag(GaiaTags.Items.GEMS_HEMATITE).add(ModItems.hematite.get());
-        tag(GaiaTags.Items.GEMS_CINNABAR).add(ModItems.cinnabar.get());
-        tag(GaiaTags.Items.GEMS_LABRADORITE).add(ModItems.labradorite.get());
-        tag(GaiaTags.Items.GEMS_MOONSTONE).add(ModItems.moonstone.get());
-        tag(GaiaTags.Items.GEMS_RED_OPAL).add(ModItems.red_opal.get());
-        tag(GaiaTags.Items.GEMS_BLUE_OPAL).add(ModItems.blue_opal.get());
-        tag(GaiaTags.Items.GEMS_GREEN_OPAL).add(ModItems.green_opal.get());
-        tag(GaiaTags.Items.GEMS_WHITE_OPAL).add(ModItems.white_opal.get());
-        tag(GaiaTags.Items.GEMS_STIBNITE).add(ModItems.stibnite.get());
-        tag(GaiaTags.Items.GEMS_PROUSTITE).add(ModItems.proustite.get());
-        tag(GaiaTags.Items.GEMS_EUCLASE).add(ModItems.euclase.get());
-        tag(GaiaTags.Items.GEMS_ALBITE).add(ModItems.albite.get());
-        tag(GaiaTags.Items.GEMS_CARNELIAN).add(ModItems.carnelian.get());
-        tag(GaiaTags.Items.GEMS_BENITOITE).add(ModItems.benitoite.get());
-        tag(GaiaTags.Items.GEMS_DIOPSIDE).add(ModItems.diopside.get());
-        tag(GaiaTags.Items.GEMS_GOSHENITE).add(ModItems.goshenite.get());
-        tag(GaiaTags.Items.GEMS_PYRITE).add(ModItems.pyrite.get());
-        tag(GaiaTags.Items.GEMS_TEKTITE).add(ModItems.tektite.get());
-        tag(GaiaTags.Items.GEMS_GOLDSTONE).add(ModItems.goldstone.get());
-        tag(GaiaTags.Items.GEMS_AURA).add(ModItems.aura_cluster.get());
-        tag(GaiaTags.Items.GEMS_BISMUTH).add(ModItems.bismuth_crystal.get());
-        tag(GaiaTags.Items.GEMS_OPALITE).add(ModItems.opalite.get());
-        tag(GaiaTags.Items.GEMS_CELESTINE).add(ModItems.celestine.get());
-        tag(GaiaTags.Items.GEMS_MAGNETITE).add(ModItems.magnetite.get());
+        tag(GaiaTags.Items.DUSTS_FINE).add(ModItems.fine_dust);
+        tag(GaiaTags.Items.DUSTS_GOLDSTONE).add(ModItems.goldstone_dust);
+        tag(GaiaTags.Items.DUSTS_HOT).add(ModItems.hot_dust);
+        tag(GaiaTags.Items.INGOTS_SCAYNYX).add(ModItems.scaynyx_ingot);
+        tag(GaiaTags.Items.RODS_AGATE).add(ModItems.agate_stick);
+        tag(GaiaTags.Items.GEMS_SUGILITE).add(ModItems.sugilite);
+        tag(GaiaTags.Items.GEMS_HEMATITE).add(ModItems.hematite);
+        tag(GaiaTags.Items.GEMS_CINNABAR).add(ModItems.cinnabar);
+        tag(GaiaTags.Items.GEMS_LABRADORITE).add(ModItems.labradorite);
+        tag(GaiaTags.Items.GEMS_MOONSTONE).add(ModItems.moonstone);
+        tag(GaiaTags.Items.GEMS_RED_OPAL).add(ModItems.red_opal);
+        tag(GaiaTags.Items.GEMS_BLUE_OPAL).add(ModItems.blue_opal);
+        tag(GaiaTags.Items.GEMS_GREEN_OPAL).add(ModItems.green_opal);
+        tag(GaiaTags.Items.GEMS_WHITE_OPAL).add(ModItems.white_opal);
+        tag(GaiaTags.Items.GEMS_STIBNITE).add(ModItems.stibnite);
+        tag(GaiaTags.Items.GEMS_PROUSTITE).add(ModItems.proustite);
+        tag(GaiaTags.Items.GEMS_EUCLASE).add(ModItems.euclase);
+        tag(GaiaTags.Items.GEMS_ALBITE).add(ModItems.albite);
+        tag(GaiaTags.Items.GEMS_CARNELIAN).add(ModItems.carnelian);
+        tag(GaiaTags.Items.GEMS_BENITOITE).add(ModItems.benitoite);
+        tag(GaiaTags.Items.GEMS_DIOPSIDE).add(ModItems.diopside);
+        tag(GaiaTags.Items.GEMS_GOSHENITE).add(ModItems.goshenite);
+        tag(GaiaTags.Items.GEMS_PYRITE).add(ModItems.pyrite);
+        tag(GaiaTags.Items.GEMS_TEKTITE).add(ModItems.tektite);
+        tag(GaiaTags.Items.GEMS_GOLDSTONE).add(ModItems.goldstone);
+        tag(GaiaTags.Items.GEMS_AURA).add(ModItems.aura_cluster);
+        tag(GaiaTags.Items.GEMS_BISMUTH).add(ModItems.bismuth_crystal);
+        tag(GaiaTags.Items.GEMS_OPALITE).add(ModItems.opalite);
+        tag(GaiaTags.Items.GEMS_CELESTINE).add(ModItems.celestine);
+        tag(GaiaTags.Items.GEMS_MAGNETITE).add(ModItems.magnetite);
 
         tag(GaiaTags.Items.AGATE_TOOL_MATERIAL).addTags(GaiaTags.Items.TILES);
         tag(GaiaTags.Items.SUGILITE_TOOL_MATERIAL).addTags(GaiaTags.Items.GEMS_SUGILITE);
@@ -103,76 +95,19 @@ public class GaiaItemTags extends GaiaItemTagsProvider {
         tag(GaiaTags.Items.BENITOITE_TOOL_MATERIAL).addTags(GaiaTags.Items.GEMS_BENITOITE);
         tag(GaiaTags.Items.GOSHENITE_TOOL_MATERIAL).addTags(GaiaTags.Items.GEMS_GOSHENITE);
 
-        tag(Tags.Items.BONES).add(ModItems.shiny_bone.get());
+        tag(Tags.Items.BONES).add(ModItems.shiny_bone);
         tag(Tags.Items.DUSTS).addTags(GaiaTags.Items.DUSTS_FINE, GaiaTags.Items.DUSTS_GOLDSTONE, GaiaTags.Items.DUSTS_HOT);
         for (TagKey<Item> tag : GEM_TAGS) {
             tag(Tags.Items.GEMS).addTag(tag);
         }
         tag(Tags.Items.INGOTS).addTag(GaiaTags.Items.INGOTS_SCAYNYX);
         tag(Tags.Items.RODS).addTag(GaiaTags.Items.RODS_AGATE);
-        tag(Tags.Items.SLIME_BALLS).add(ModItems.sweet_muckball.get());
+        tag(Tags.Items.SLIME_BALLS).add(ModItems.sweet_muckball);
         for (TagKey<Item> tag : ORE_TAGS) {
             tag(Tags.Items.ORES).addTag(tag);
         }
         for (TagKey<Item> tag : STORAGE_TAGS) {
             tag(Tags.Items.STORAGE_BLOCKS).addTag(tag);
-        }
-    }
-
-    static class BlockToItemTag implements TagAppender<Block, Block> {
-
-        private final TagAppender<Item, Item> itemAppender;
-
-        public BlockToItemTag(TagAppender<Item, Item> itemAppender) {
-            this.itemAppender = itemAppender;
-        }
-
-        @Override
-        public TagAppender<Block, Block> add(Block block) {
-            this.itemAppender.add(Objects.requireNonNull(block.asItem()));
-            return this;
-        }
-
-        @Override
-        public TagAppender<Block, Block> addOptional(Block block) {
-            this.itemAppender.addOptional(Objects.requireNonNull(block.asItem()));
-            return this;
-        }
-
-        @Override
-        public TagAppender<Block, Block> addTag(TagKey<Block> tag) {
-            this.itemAppender.addTag(TagKey.create(Registries.ITEM, tag.location()));
-            return this;
-        }
-
-        @Override
-        public TagAppender<Block, Block> addOptionalTag(TagKey<Block> tag) {
-            this.itemAppender.addOptionalTag(TagKey.create(Registries.ITEM, tag.location()));
-            return this;
-        }
-
-        @Override
-        public TagAppender<Block, Block> add(TagEntry entry) {
-            itemAppender.add(entry);
-            return this;
-        }
-
-        @Override
-        public TagAppender<Block, Block> replace(boolean value) {
-            itemAppender.replace(value);
-            return this;
-        }
-
-        @Override
-        public TagAppender<Block, Block> remove(Block block) {
-            itemAppender.remove(block.asItem());
-            return this;
-        }
-
-        @Override
-        public TagAppender<Block, Block> remove(TagKey<Block> tag) {
-            itemAppender.remove(TagKey.create(Registries.ITEM, tag.location()));
-            return this;
         }
     }
 }

@@ -4,7 +4,6 @@ import androsa.gaiadimension.block.magnetic.Magnetic;
 import androsa.gaiadimension.registry.registration.ModParticles;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -64,8 +63,8 @@ public abstract class MagneticBlockEntity extends BlockEntity {
      */
     public void sendParticles(Level level, BlockState state, BlockPos from, BlockPos to) {
         if (state.hasProperty(Magnetic.POWERED) && state.getValue(Magnetic.POWERED)) {
-            Vec3 vecFrom = from.getCenter();
-            Vec3 vecTo = to.getCenter();
+            Vec3 vecFrom = Vec3.atCenterOf(from);
+            Vec3 vecTo = Vec3.atCenterOf(to);
 
             double lerpPos = level.getRandom().nextDouble();
             double xPos = Mth.clampedLerp(lerpPos, vecFrom.x(), vecTo.x());

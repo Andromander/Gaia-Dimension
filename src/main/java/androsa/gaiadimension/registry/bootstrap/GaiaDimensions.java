@@ -23,6 +23,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.MoonPhase;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeSource;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.dimension.DimensionType;
 import net.minecraft.world.level.dimension.LevelStem;
 import net.minecraft.world.level.levelgen.*;
@@ -52,6 +53,7 @@ public class GaiaDimensions {
     }
 
     public static void initType(BootstrapContext<DimensionType> context) {
+        HolderGetter<Block> blocks = context.lookup(Registries.BLOCK);
         HolderGetter<Timeline> timelines = context.lookup(Registries.TIMELINE);
 
         //TODO: Prevent piglins
@@ -69,7 +71,7 @@ public class GaiaDimensions {
                 -64, //minY
                 64+256, //height
                 64+256, //logicalHeight
-                BlockTags.INFINIBURN_OVERWORLD, //infiniburn
+                blocks.getOrThrow(BlockTags.INFINIBURN_OVERWORLD), //infiniburn
                 0.0F, //ambientLight
                 monsters, //monsterSettings
                 DimensionType.Skybox.OVERWORLD, //skybox
@@ -102,6 +104,8 @@ public class GaiaDimensions {
     }
 
     public static void initNoise(BootstrapContext<NoiseGeneratorSettings> context) {
+        HolderGetter<Biome> biomes = context.lookup(Registries.BIOME);
+
         NoiseSettings noiseSettings = NoiseSettings.create(
                 -64,
                 256,
@@ -128,7 +132,7 @@ public class GaiaDimensions {
                 ModBlocks.gaia_stone.get().defaultBlockState(),
                 ModBlocks.mineral_water.get().defaultBlockState(),
                 noiseRouter,
-                GaiaSurfaceRuleData.gaia(true, false, true),
+                GaiaSurfaceRuleData.gaia(biomes, true, false, true),
                 List.of(),
                 63, // TODO: Sea Level. Bump?
                 false,

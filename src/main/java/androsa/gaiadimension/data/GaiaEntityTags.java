@@ -20,7 +20,7 @@ public class GaiaEntityTags extends GaiaEntityTagsProvider {
     protected void addTags(HolderLookup.Provider provider) {
         addTag(GaiaTags.Entities.GAIAN, ImmutableList.of(ModEntities.ARCHAIC_WARRIOR, ModEntities.LESSER_SHOCKSHOOTER, ModEntities.LESSER_SPITFIRE));
         addTag(GaiaTags.Entities.CORRUPT, ImmutableList.of(ModEntities.CORRUPT_SAPPER, ModEntities.CONTORTED_NAGA));
+        addTag(EntityTypeTags.BURN_IN_DAYLIGHT, ImmutableList.of(ModEntities.ARCHAIC_WARRIOR, ModEntities.SHALURKER));
         tag(GaiaTags.Entities.CORRUPTION_IMMUNE).addTags(GaiaTags.Entities.CORRUPT);
-        tag(EntityTypeTags.BURN_IN_DAYLIGHT).add(ModEntities.ARCHAIC_WARRIOR.get()).add(ModEntities.SHALURKER.get());
     }
 }

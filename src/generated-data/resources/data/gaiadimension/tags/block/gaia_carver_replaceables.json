@@ -2,11 +2,11 @@
   "values": [
     "#gaiadimension:gaia_grass",
     "#gaiadimension:gaia_soil",
+    "#gaiadimension:base_stone_gaia",
+    "#gaiadimension:base_stone_primal",
     "gaiadimension:saltstone",
-    "gaiadimension:gaia_stone",
     "gaiadimension:wasteland_stone",
     "gaiadimension:volcanic_rock",
-    "gaiadimension:primal_mass",
     "gaiadimension:nexustone"
   ]
 }

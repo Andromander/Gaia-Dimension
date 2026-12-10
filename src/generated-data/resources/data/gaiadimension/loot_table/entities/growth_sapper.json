@@ -2,7 +2,6 @@
   "type": "minecraft:entity",
   "pools": [
     {
-      "bonus_rolls": 0.0,
       "entries": [
         {
           "type": "minecraft:alternatives",
@@ -14,8 +13,7 @@
                   "condition": "minecraft:entity_properties",
                   "entity": "this",
                   "predicate": {
-                    "type_specific": {
-                      "type": "gaiadimension:sapper",
+                    "gaiadimension:sapper": {
                       "variant": "pink"
                     }
                   }
@@ -30,8 +28,7 @@
                   "condition": "minecraft:entity_properties",
                   "entity": "this",
                   "predicate": {
-                    "type_specific": {
-                      "type": "gaiadimension:sapper",
+                    "gaiadimension:sapper": {
                       "variant": "blue"
                     }
                   }
@@ -46,8 +43,7 @@
                   "condition": "minecraft:entity_properties",
                   "entity": "this",
                   "predicate": {
-                    "type_specific": {
-                      "type": "gaiadimension:sapper",
+                    "gaiadimension:sapper": {
                       "variant": "green"
                     }
                   }
@@ -62,8 +58,7 @@
                   "condition": "minecraft:entity_properties",
                   "entity": "this",
                   "predicate": {
-                    "type_specific": {
-                      "type": "gaiadimension:sapper",
+                    "gaiadimension:sapper": {
                       "variant": "purple"
                     }
                   }

@@ -1,7 +1,6 @@
 package androsa.gaiadimension.world.gen.structure.processor;
 
 import androsa.gaiadimension.registry.registration.ModBlocks;
-import androsa.gaiadimension.registry.registration.ModStructures;
 import com.google.common.collect.ImmutableList;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
@@ -14,14 +13,13 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 
 import javax.annotation.Nullable;
 import java.util.Random;
 import java.util.function.Supplier;
 
-public class MalachiteDegradeProcessor extends StructureProcessor {
+public class MalachiteDegradeProcessor implements StructureProcessor {
 
     public static final MapCodec<MalachiteDegradeProcessor> CODEC = Codec.FLOAT.fieldOf("integrity").orElse(1.0F).xmap(MalachiteDegradeProcessor::new, (obj) -> obj.integrity);
 
@@ -39,8 +37,8 @@ public class MalachiteDegradeProcessor extends StructureProcessor {
     }
 
     @Override
-    protected StructureProcessorType<?> getType() {
-        return ModStructures.MALACHITE_DEGRADE.get();
+    public MapCodec<? extends StructureProcessor> codec() {
+        return CODEC;
     }
 
     @Nullable

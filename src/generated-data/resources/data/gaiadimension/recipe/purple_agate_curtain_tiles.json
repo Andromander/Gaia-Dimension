@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "#": "gaiadimension:purple_agate_tiles",
     "/": "gaiadimension:agate_stick"

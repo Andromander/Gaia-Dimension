@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shapeless",
-  "category": "misc",
   "ingredients": [
     "gaiadimension:corrupted_varloom",
     "gaiadimension:thiscus"

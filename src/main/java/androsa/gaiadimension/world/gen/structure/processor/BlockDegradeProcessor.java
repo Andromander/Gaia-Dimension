@@ -1,6 +1,5 @@
 package androsa.gaiadimension.world.gen.structure.processor;
 
-import androsa.gaiadimension.registry.registration.ModStructures;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -13,13 +12,12 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 
 import javax.annotation.Nullable;
 import java.util.Random;
 
-public class BlockDegradeProcessor extends StructureProcessor {
+public class BlockDegradeProcessor implements StructureProcessor {
 
     public static final BlockDegradeProcessor AMETHYST_DECAY = new BlockDegradeProcessor(MiniTowerType.AMETHYST, 0.55F);
     public static final BlockDegradeProcessor COPAL_DECAY = new BlockDegradeProcessor(MiniTowerType.COPAL, 0.55F);
@@ -42,8 +40,8 @@ public class BlockDegradeProcessor extends StructureProcessor {
     }
 
     @Override
-    protected StructureProcessorType<?> getType() {
-        return ModStructures.BLOCK_DEGRADE.get();
+    public MapCodec<? extends StructureProcessor> codec() {
+        return CODEC;
     }
 
     @Nullable

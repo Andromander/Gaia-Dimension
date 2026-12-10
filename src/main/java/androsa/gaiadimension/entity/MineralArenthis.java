@@ -42,7 +42,6 @@ public class MineralArenthis extends WaterAnimal {
     public MineralArenthis(EntityType<? extends MineralArenthis> entity, Level worldIn) {
         super(entity, worldIn);
         this.xpReward = 5;
-        this.random.setSeed((long) (1 + this.getId()));
         this.rotationVelocity = 1.0F / (this.random.nextFloat() + 1.0F) * 0.2F;
     }
 

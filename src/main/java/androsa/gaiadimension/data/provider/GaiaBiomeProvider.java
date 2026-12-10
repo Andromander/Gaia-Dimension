@@ -5,6 +5,7 @@ import androsa.gaiadimension.registry.bootstrap.GaiaWorldCarvers;
 import androsa.gaiadimension.registry.bootstrap.GaiaFeatures;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.biome.*;
 import net.minecraft.world.level.levelgen.GenerationStep;
@@ -74,7 +75,7 @@ public abstract class GaiaBiomeProvider {
                 .addSpawn(MobCategory.MONSTER, 65, mobData(ModEntities.SHALURKER, 2, 4))
                 .addSpawn(MobCategory.MONSTER, 65, mobData(ModEntities.ARCHAIC_WARRIOR, 2, 4))
                 .addSpawn(MobCategory.MONSTER, 65, mobData(ModEntities.MUCKLING, 2, 4))
-                .addSpawn(MobCategory.MONSTER, 5, mobData(() -> EntityType.ENDERMAN, 1, 2))
+                .addSpawn(MobCategory.MONSTER, 5, mobData(() -> EntityTypes.ENDERMAN, 1, 2))
                 .addSpawn(MobCategory.MONSTER, 15, mobData(ModEntities.PRIMAL_BEAST, 1, 2))
                 .addSpawn(MobCategory.WATER_CREATURE, 10, mobData(ModEntities.SHALLOW_ARENTHIS, 2, 4));
     }

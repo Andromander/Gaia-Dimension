@@ -440,17 +440,17 @@ public class GaiaFeatures extends GaiaBiomeFeatures {
             context.register(small_golden_tree_vines, treeFeature(Config.SMALL_GOLDEN_TREE_VINES_CONFIG));
             context.register(big_golden_tree, treeFeature(Config.BIG_GOLDEN_TREE_CONFIG));
 
-            context.register(pink_agate_trees, registerFeature(Feature.SIMPLE_RANDOM_SELECTOR, new SimpleRandomFeatureConfiguration(HolderSet.direct(placed.getOrThrow(Placed.PINK_AGATE_TREE_CHECKED)))));
-            context.register(blue_agate_trees, registerFeature(Feature.SIMPLE_RANDOM_SELECTOR, new SimpleRandomFeatureConfiguration(HolderSet.direct(placed.getOrThrow(Placed.BLUE_AGATE_TREE_CHECKED)))));
-            context.register(green_agate_trees, registerFeature(Feature.SIMPLE_RANDOM_SELECTOR, new SimpleRandomFeatureConfiguration(HolderSet.direct(placed.getOrThrow(Placed.GREEN_AGATE_TREE_CHECKED)))));
-            context.register(purple_agate_trees, registerFeature(Feature.SIMPLE_RANDOM_SELECTOR, new SimpleRandomFeatureConfiguration(HolderSet.direct(placed.getOrThrow(Placed.PURPLE_AGATE_TREE_CHECKED)))));
-            context.register(fossilized_trees, registerFeature(Feature.SIMPLE_RANDOM_SELECTOR, new SimpleRandomFeatureConfiguration(HolderSet.direct(placed.getOrThrow(Placed.FOSSILIZED_TREE_CHECKED)))));
-            context.register(goldstone_trees, registerFeature(Feature.SIMPLE_RANDOM_SELECTOR, new SimpleRandomFeatureConfiguration(HolderSet.direct(placed.getOrThrow(Placed.GOLDSTONE_TREE_CHECKED)))));
-            context.register(burnt_agate_trees, registerFeature(Feature.SIMPLE_RANDOM_SELECTOR, new SimpleRandomFeatureConfiguration(HolderSet.direct(placed.getOrThrow(Placed.BURNT_AGATE_TREE_CHECKED)))));
-            context.register(fiery_agate_trees, registerFeature(Feature.SIMPLE_RANDOM_SELECTOR, new SimpleRandomFeatureConfiguration(HolderSet.direct(placed.getOrThrow(Placed.FIERY_AGATE_TREE_CHECKED)))));
-            context.register(aura_trees, registerFeature(Feature.SIMPLE_RANDOM_SELECTOR, new SimpleRandomFeatureConfiguration(HolderSet.direct(placed.getOrThrow(Placed.AURA_TREE_CHECKED)))));
-            context.register(small_golden_trees_with_vines, registerFeature(Feature.SIMPLE_RANDOM_SELECTOR, new SimpleRandomFeatureConfiguration(HolderSet.direct(placed.getOrThrow(Placed.SMALL_GOLDEN_TREE_VINES_CHECKED)))));
-            context.register(green_agate_bush, registerFeature(Feature.SIMPLE_RANDOM_SELECTOR, new SimpleRandomFeatureConfiguration(Placed.BUSH_WORKAROUND)));
+            context.register(pink_agate_trees, registerFeature(Feature.SIMPLE_RANDOM_SELECTOR, new CompositeFeatureConfiguration(HolderSet.direct(placed.getOrThrow(Placed.PINK_AGATE_TREE_CHECKED)))));
+            context.register(blue_agate_trees, registerFeature(Feature.SIMPLE_RANDOM_SELECTOR, new CompositeFeatureConfiguration(HolderSet.direct(placed.getOrThrow(Placed.BLUE_AGATE_TREE_CHECKED)))));
+            context.register(green_agate_trees, registerFeature(Feature.SIMPLE_RANDOM_SELECTOR, new CompositeFeatureConfiguration(HolderSet.direct(placed.getOrThrow(Placed.GREEN_AGATE_TREE_CHECKED)))));
+            context.register(purple_agate_trees, registerFeature(Feature.SIMPLE_RANDOM_SELECTOR, new CompositeFeatureConfiguration(HolderSet.direct(placed.getOrThrow(Placed.PURPLE_AGATE_TREE_CHECKED)))));
+            context.register(fossilized_trees, registerFeature(Feature.SIMPLE_RANDOM_SELECTOR, new CompositeFeatureConfiguration(HolderSet.direct(placed.getOrThrow(Placed.FOSSILIZED_TREE_CHECKED)))));
+            context.register(goldstone_trees, registerFeature(Feature.SIMPLE_RANDOM_SELECTOR, new CompositeFeatureConfiguration(HolderSet.direct(placed.getOrThrow(Placed.GOLDSTONE_TREE_CHECKED)))));
+            context.register(burnt_agate_trees, registerFeature(Feature.SIMPLE_RANDOM_SELECTOR, new CompositeFeatureConfiguration(HolderSet.direct(placed.getOrThrow(Placed.BURNT_AGATE_TREE_CHECKED)))));
+            context.register(fiery_agate_trees, registerFeature(Feature.SIMPLE_RANDOM_SELECTOR, new CompositeFeatureConfiguration(HolderSet.direct(placed.getOrThrow(Placed.FIERY_AGATE_TREE_CHECKED)))));
+            context.register(aura_trees, registerFeature(Feature.SIMPLE_RANDOM_SELECTOR, new CompositeFeatureConfiguration(HolderSet.direct(placed.getOrThrow(Placed.AURA_TREE_CHECKED)))));
+            context.register(small_golden_trees_with_vines, registerFeature(Feature.SIMPLE_RANDOM_SELECTOR, new CompositeFeatureConfiguration(HolderSet.direct(placed.getOrThrow(Placed.SMALL_GOLDEN_TREE_VINES_CHECKED)))));
+            context.register(green_agate_bush, registerFeature(Feature.SIMPLE_RANDOM_SELECTOR, new CompositeFeatureConfiguration(Placed.BUSH_WORKAROUND)));
             context.register(various_agate_trees, registerFeature(Feature.RANDOM_SELECTOR, new RandomFeatureConfiguration(List.of(
                     new WeightedPlacedFeature(placed.getOrThrow(Placed.PINK_AGATE_TREE_CHECKED), 0.25F),
                     new WeightedPlacedFeature(placed.getOrThrow(Placed.BLUE_AGATE_TREE_CHECKED), 0.25F),

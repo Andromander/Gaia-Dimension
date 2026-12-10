@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "#": "gaiadimension:aura_tiles",
     "/": "gaiadimension:agate_stick"

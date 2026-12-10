@@ -31,6 +31,7 @@ import java.util.function.Function;
 public class CoatedCavesWorldCarver<T extends CaveCarverConfiguration> extends WorldCarver<T> {
 
     //TODO: these caves used to generate with glitter blocks but then they...didn't. Bring that back.
+    //TODO: Don't bring them back, they fucked up, carvers suck now
     public CoatedCavesWorldCarver(Codec<T> config) {
         super(config);
         liquids = ImmutableSet.of(ModFluids.mineral_water_still.get());
@@ -170,7 +171,7 @@ public class CoatedCavesWorldCarver<T extends CaveCarverConfiguration> extends W
                                 context.topMaterial(biomepos, chunk, newmutable, !state.getFluidState().isEmpty()).ifPresent((newstate) -> {
                                     chunk.setBlockState(newmutable, newstate);
                                     if (!newstate.getFluidState().isEmpty()) {
-                                        chunk.markPosForPostprocessing(newmutable);
+                                        chunk.markPosForPostProcessing(newmutable);
                                     }
                                 });
 

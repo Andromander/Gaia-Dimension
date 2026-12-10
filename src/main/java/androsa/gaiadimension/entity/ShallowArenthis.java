@@ -45,7 +45,6 @@ public class ShallowArenthis extends WaterAnimal {
     public ShallowArenthis(EntityType<? extends ShallowArenthis> entity, Level worldIn) {
         super(entity, worldIn);
         this.xpReward = 1 + random.nextInt(3);
-        this.random.setSeed((long) (1 + this.getId()));
         this.rotationVelocity = 1.0F / (this.random.nextFloat() + 1.0F) * 0.2F;
     }
 

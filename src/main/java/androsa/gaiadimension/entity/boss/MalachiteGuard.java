@@ -176,9 +176,9 @@ public class MalachiteGuard extends Monster {
      * Do not apply knockback if we are Charged or Charging
      */
     @Override
-    public void knockback(double amount, double x, double z) {
+    public void knockback(double amount, double x, double z, DamageSource source, float damage) {
         if (!getPhase().isResistant() || getChargePhase() != ThreeStagePhase.IDLE || getStompPhase() != ThreeStagePhase.IDLE) {
-            super.knockback(amount, x, z);
+            super.knockback(amount, x, z, source, damage);
         }
     }
 
@@ -547,7 +547,7 @@ public class MalachiteGuard extends Monster {
             if (guard.getPhase().canMove() && guard.getStompPhase() == ThreeStagePhase.IDLE && guard.chargeCooldown <= 0) {
                 List<Entity> list = guard.level().getEntities(guard, guard.getBoundingBox().inflate(3.0F), (entity) -> {
                     EntityType<?> type = entity.getType();
-                    if (type == EntityType.PLAYER) {
+                    if (type == EntityTypes.PLAYER) {
                         return EntitySelector.NO_CREATIVE_OR_SPECTATOR.test(entity);
                     }
                     return false;
@@ -647,7 +647,7 @@ public class MalachiteGuard extends Monster {
             if (guard.getPhase().canMove() && guard.getChargePhase() == ThreeStagePhase.IDLE && guard.stompCooldown <= 0) {
                 List<Entity> list = guard.level().getEntities(guard, guard.getBoundingBox().inflate(2.0F), (entity) -> {
                     EntityType<?> type = entity.getType();
-                    if (type == EntityType.PLAYER) {
+                    if (type == EntityTypes.PLAYER) {
                         return EntitySelector.NO_CREATIVE_OR_SPECTATOR.test(entity);
                     }
                     return false;

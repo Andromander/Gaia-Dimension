@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
   "key": {
     "#": "gaiadimension:crude_storage_crate",
     "%": "gaiadimension:thick_glitter_block",

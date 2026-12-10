@@ -76,9 +76,7 @@
               "type": "minecraft:condition",
               "if_true": {
                 "type": "minecraft:biome",
-                "biome_is": [
-                  "gaiadimension:mookaite_mesa"
-                ]
+                "biome_is": "gaiadimension:mookaite_mesa"
               },
               "then_run": {
                 "type": "minecraft:sequence",
@@ -265,9 +263,7 @@
             "type": "minecraft:condition",
             "if_true": {
               "type": "minecraft:biome",
-              "biome_is": [
-                "gaiadimension:static_wasteland"
-              ]
+              "biome_is": "gaiadimension:static_wasteland"
             },
             "then_run": {
               "type": "minecraft:condition",
@@ -324,9 +320,7 @@
                         "type": "minecraft:condition",
                         "if_true": {
                           "type": "minecraft:biome",
-                          "biome_is": [
-                            "gaiadimension:golden_hills"
-                          ]
+                          "biome_is": "gaiadimension:golden_hills"
                         },
                         "then_run": {
                           "type": "minecraft:condition",
@@ -355,9 +349,7 @@
                         "type": "minecraft:condition",
                         "if_true": {
                           "type": "minecraft:biome",
-                          "biome_is": [
-                            "gaiadimension:golden_sands"
-                          ]
+                          "biome_is": "gaiadimension:golden_sands"
                         },
                         "then_run": {
                           "type": "minecraft:sequence",
@@ -428,9 +420,7 @@
                         "type": "minecraft:condition",
                         "if_true": {
                           "type": "minecraft:biome",
-                          "biome_is": [
-                            "gaiadimension:salt_dunes"
-                          ]
+                          "biome_is": "gaiadimension:salt_dunes"
                         },
                         "then_run": {
                           "type": "minecraft:sequence",
@@ -480,9 +470,7 @@
                               "type": "minecraft:condition",
                               "if_true": {
                                 "type": "minecraft:biome",
-                                "biome_is": [
-                                  "gaiadimension:goldstone_lands"
-                                ]
+                                "biome_is": "gaiadimension:goldstone_lands"
                               },
                               "then_run": {
                                 "type": "minecraft:block",
@@ -495,9 +483,7 @@
                               "type": "minecraft:condition",
                               "if_true": {
                                 "type": "minecraft:biome",
-                                "biome_is": [
-                                  "gaiadimension:smoldering_bog"
-                                ]
+                                "biome_is": "gaiadimension:smoldering_bog"
                               },
                               "then_run": {
                                 "type": "minecraft:block",
@@ -510,9 +496,7 @@
                               "type": "minecraft:condition",
                               "if_true": {
                                 "type": "minecraft:biome",
-                                "biome_is": [
-                                  "gaiadimension:shining_grove"
-                                ]
+                                "biome_is": "gaiadimension:shining_grove"
                               },
                               "then_run": {
                                 "type": "minecraft:block",
@@ -555,9 +539,7 @@
                             "type": "minecraft:condition",
                             "if_true": {
                               "type": "minecraft:biome",
-                              "biome_is": [
-                                "gaiadimension:goldstone_lands"
-                              ]
+                              "biome_is": "gaiadimension:goldstone_lands"
                             },
                             "then_run": {
                               "type": "minecraft:block",
@@ -570,9 +552,7 @@
                             "type": "minecraft:condition",
                             "if_true": {
                               "type": "minecraft:biome",
-                              "biome_is": [
-                                "gaiadimension:smoldering_bog"
-                              ]
+                              "biome_is": "gaiadimension:smoldering_bog"
                             },
                             "then_run": {
                               "type": "minecraft:block",
@@ -585,9 +565,7 @@
                             "type": "minecraft:condition",
                             "if_true": {
                               "type": "minecraft:biome",
-                              "biome_is": [
-                                "gaiadimension:shining_grove"
-                              ]
+                              "biome_is": "gaiadimension:shining_grove"
                             },
                             "then_run": {
                               "type": "minecraft:block",
@@ -663,9 +641,7 @@
                             "type": "minecraft:condition",
                             "if_true": {
                               "type": "minecraft:biome",
-                              "biome_is": [
-                                "gaiadimension:golden_hills"
-                              ]
+                              "biome_is": "gaiadimension:golden_hills"
                             },
                             "then_run": {
                               "type": "minecraft:condition",
@@ -694,9 +670,7 @@
                             "type": "minecraft:condition",
                             "if_true": {
                               "type": "minecraft:biome",
-                              "biome_is": [
-                                "gaiadimension:golden_sands"
-                              ]
+                              "biome_is": "gaiadimension:golden_sands"
                             },
                             "then_run": {
                               "type": "minecraft:sequence",
@@ -767,9 +741,7 @@
                             "type": "minecraft:condition",
                             "if_true": {
                               "type": "minecraft:biome",
-                              "biome_is": [
-                                "gaiadimension:salt_dunes"
-                              ]
+                              "biome_is": "gaiadimension:salt_dunes"
                             },
                             "then_run": {
                               "type": "minecraft:sequence",
@@ -808,9 +780,7 @@
                             "type": "minecraft:condition",
                             "if_true": {
                               "type": "minecraft:biome",
-                              "biome_is": [
-                                "gaiadimension:goldstone_lands"
-                              ]
+                              "biome_is": "gaiadimension:goldstone_lands"
                             },
                             "then_run": {
                               "type": "minecraft:block",
@@ -823,9 +793,7 @@
                             "type": "minecraft:condition",
                             "if_true": {
                               "type": "minecraft:biome",
-                              "biome_is": [
-                                "gaiadimension:smoldering_bog"
-                              ]
+                              "biome_is": "gaiadimension:smoldering_bog"
                             },
                             "then_run": {
                               "type": "minecraft:block",
@@ -838,9 +806,7 @@
                             "type": "minecraft:condition",
                             "if_true": {
                               "type": "minecraft:biome",
-                              "biome_is": [
-                                "gaiadimension:shining_grove"
-                              ]
+                              "biome_is": "gaiadimension:shining_grove"
                             },
                             "then_run": {
                               "type": "minecraft:block",
@@ -923,9 +889,7 @@
                   "type": "minecraft:condition",
                   "if_true": {
                     "type": "minecraft:biome",
-                    "biome_is": [
-                      "gaiadimension:golden_sands"
-                    ]
+                    "biome_is": "gaiadimension:golden_sands"
                   },
                   "then_run": {
                     "type": "minecraft:block",
@@ -938,9 +902,7 @@
                   "type": "minecraft:condition",
                   "if_true": {
                     "type": "minecraft:biome",
-                    "biome_is": [
-                      "gaiadimension:salt_dunes"
-                    ]
+                    "biome_is": "gaiadimension:salt_dunes"
                   },
                   "then_run": {
                     "type": "minecraft:block",
@@ -1072,9 +1034,7 @@
         "type": "minecraft:condition",
         "if_true": {
           "type": "minecraft:biome",
-          "biome_is": [
-            "gaiadimension:volcanic_lands"
-          ]
+          "biome_is": "gaiadimension:volcanic_lands"
         },
         "then_run": {
           "type": "minecraft:condition",
